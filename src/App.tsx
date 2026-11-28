@@ -48,7 +48,7 @@ export default function App() {
             }
           />
 
-          {/* Ruta 4: Portal Clientes y Proveedores (Diferido) */}
+          {/* Ruta 4: Portal Clientes (Diferido) */}
           <Route
             path="portal-clientes"
             element={
@@ -58,15 +58,6 @@ export default function App() {
             }
           />
           <Route path="servicios-en-linea" element={<Navigate to="/portal-clientes" replace />} />
-          <Route
-            path="portal-proveedores"
-            element={
-              <Suspense fallback={<RouteLoadingFallback />}>
-                <OnlineServicesPage initialTab="proveedor" />
-              </Suspense>
-            }
-          />
-          <Route path="proveedores" element={<Navigate to="/portal-proveedores" replace />} />
 
           {/* Ruta 5: Contacto (Diferido) */}
           <Route

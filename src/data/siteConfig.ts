@@ -93,12 +93,6 @@ export const siteConfig: SiteConfig = {
       description: "Acceso al sistema en línea y consultas para clientes",
     },
     {
-      id: "portal-proveedores",
-      label: "Proveedores",
-      path: "/portal-proveedores",
-      description: "Portal de cuentas por pagar, pagos y retenciones para proveedores",
-    },
-    {
       id: "contacto",
       label: "Contacto",
       path: "/contacto",

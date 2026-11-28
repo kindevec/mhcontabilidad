@@ -277,37 +277,9 @@ export const OnlineServicesPage: React.FC<OnlineServicesPageProps> = ({ initialT
             </p>
           </div>
 
-          {/* Módulo Principal de Consulta al Cliente / Proveedor */}
+          {/* Módulo Principal de Consulta al Cliente */}
           <div className="max-w-4xl mx-auto space-y-8">
             <div className="bg-white rounded-none border border-slate-200 shadow-[6px_6px_0px_0px_#E2E8F0,0_25px_50px_-12px_rgba(0,0,0,0.12)] sm:shadow-[10px_10px_0px_0px_#E2E8F0,0_30px_60px_-12px_rgba(0,0,0,0.15)] p-6 sm:p-10 space-y-6 text-[#172B3A] relative">
-              
-              {/* Selector de Pestaña: Clientes vs Proveedores */}
-              <div className="flex items-center gap-2 border-b border-slate-200 pb-4">
-                <button
-                  type="button"
-                  onClick={() => handleSwitchTab('cliente')}
-                  className={`flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-bold uppercase tracking-wider transition-all cursor-pointer ${
-                    portalTab === 'cliente'
-                      ? 'bg-[#005BB2] text-white shadow-sm ring-2 ring-[#005BB2]/20'
-                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                  }`}
-                >
-                  <Building className="w-4 h-4" />
-                  <span>Portal Clientes</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleSwitchTab('proveedor')}
-                  className={`flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-bold uppercase tracking-wider transition-all cursor-pointer ${
-                    portalTab === 'proveedor'
-                      ? 'bg-[#005BB2] text-white shadow-sm ring-2 ring-[#005BB2]/20'
-                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                  }`}
-                >
-                  <Truck className="w-4 h-4" />
-                  <span>Portal Proveedores</span>
-                </button>
-              </div>
 
               <div className="space-y-2 border-b border-slate-200 pb-5">
                 <div className="flex items-center justify-between flex-wrap gap-3">
