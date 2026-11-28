@@ -14,6 +14,8 @@ interface PageHeroProps {
   mobileContainerHeightClassName?: string;
   diagonalOffset?: number;
   contentClassName?: string;
+  sectionHeightClassName?: string;
+  imageContainerClassName?: string;
   children?: React.ReactNode;
 }
 
@@ -31,11 +33,16 @@ export const PageHero: React.FC<PageHeroProps> = ({
   mobileContainerHeightClassName,
   diagonalOffset = 0,
   contentClassName,
+  sectionHeightClassName,
+  imageContainerClassName,
   children,
 }) => {
+  const desktopHeightClasses =
+    sectionHeightClassName || 'md:min-h-[560px] lg:min-h-[620px] xl:min-h-[660px] 2xl:min-h-[700px]';
+
   return (
     <section
-      className="relative w-full overflow-hidden bg-[#0A131F] md:min-h-[560px] lg:min-h-[620px] xl:min-h-[660px] 2xl:min-h-[700px]"
+      className={`relative w-full overflow-hidden bg-[#0A131F] ${desktopHeightClasses}`}
       aria-label={titleLine1}
     >
       {/* ============================================================== */}
@@ -87,7 +94,7 @@ export const PageHero: React.FC<PageHeroProps> = ({
         {/* Fondo Geométrico en Diagonal con Aristas Facetadas estilo Active Business Growth */}
         <div className="absolute inset-0 w-full h-full pointer-events-none z-0 overflow-hidden" aria-hidden="true">
           {/* Imagen integrada en la base derecha */}
-          <div className="absolute inset-y-0 right-0 w-[72%] lg:w-[75%] xl:w-[76%] 2xl:w-[72%] overflow-hidden">
+          <div className={`absolute inset-y-0 right-0 ${imageContainerClassName || 'w-[72%] lg:w-[75%] xl:w-[76%] 2xl:w-[72%]'} overflow-hidden`}>
             <img
               src={image}
               alt={imageAlt}
@@ -135,7 +142,7 @@ export const PageHero: React.FC<PageHeroProps> = ({
         </div>
 
         <div className="relative z-10 max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 xl:gap-10 items-center min-h-[560px] lg:min-h-[620px] xl:min-h-[660px] 2xl:min-h-[700px]">
+          <div className={`grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 xl:gap-10 items-center ${desktopHeightClasses}`}>
             
             {/* Columna Izquierda: Información oficial centrada sobre el fondo oscuro con holgura respecto a la diagonal */}
             <div className={`md:col-span-6 lg:col-span-5 xl:col-span-5 pt-28 md:pt-30 lg:pt-32 pb-8 md:pb-12 lg:pb-16 space-y-4 sm:space-y-5 text-center flex flex-col items-center justify-center max-w-lg lg:max-w-xl xl:max-w-2xl mx-auto md:mx-0 md:-translate-x-6 lg:-translate-x-9 xl:-translate-x-12 2xl:-translate-x-14 ${contentClassName || ''}`}>
