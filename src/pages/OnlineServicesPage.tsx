@@ -284,17 +284,9 @@ export const OnlineServicesPage: React.FC<OnlineServicesPageProps> = ({ initialT
               <div className="space-y-2 border-b border-slate-200 pb-5">
                 <div className="flex items-center justify-between flex-wrap gap-3">
                   <h3 className="text-xl sm:text-2xl font-black text-[#172B3A] tracking-tight flex items-center gap-2">
-                    <span>
-                      {portalTab === 'proveedor'
-                        ? 'Consultas para Proveedores Registrados'
-                        : 'Búsqueda y Consulta Contable para Clientes'}
-                    </span>
+                    <span>Búsqueda y Consulta Contable</span>
                   </h3>
-                  <div className="shrink-0 flex items-center gap-2">
-                    <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                      Conectado a Perseo Cloud
-                    </span>
+                  <div className="shrink-0">
                     <MHLogo className="h-9 sm:h-10 w-auto" />
                   </div>
                 </div>
