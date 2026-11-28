@@ -78,7 +78,7 @@ export const AboutPage: React.FC = () => {
         image={consultingTeamImg}
         mobileImage={consultingTeamMobileImg}
         imageAlt="MH Contabilidad - Servicios Contables y Asesoría Tributaria"
-        imageClassName="object-cover object-[right_bottom] pt-[60px] lg:pt-[72px] bg-[#002255]"
+        imageClassName="w-full h-full object-cover object-center md:object-[85%_center]"
         mobileImageClassName="object-cover object-center"
         mobileContainerHeightClassName="aspect-[4/3]"
         diagonalOffset={-35}

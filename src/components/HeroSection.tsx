@@ -70,11 +70,11 @@ export const HeroSection: React.FC = () => {
         {/* Fondo Geométrico en Diagonal con Aristas Facetadas estilo Active Business Growth */}
         <div className="absolute inset-0 w-full h-full pointer-events-none z-0 overflow-hidden" aria-hidden="true">
           {/* Imagen adaptada que rellena el espacio derecho ocupando todo el área sin filos vacíos */}
-          <div className="absolute inset-y-0 right-0 w-[74%] lg:w-[75%] xl:w-[76%] 2xl:w-[74%] overflow-hidden">
+          <div className="absolute inset-y-0 right-0 w-[72%] lg:w-[75%] xl:w-[76%] 2xl:w-[72%] overflow-hidden">
             <img
               src={mhHeroBannerImg}
               alt="Servicios tributarios en Ecuador - MH Contabilidad"
-              className="w-full h-full object-cover object-[right_bottom] pt-[52px] lg:pt-[64px] bg-[#E2E8F0] select-none filter brightness-[0.98]"
+              className="w-full h-full object-cover object-center md:object-[85%_center] select-none filter brightness-[0.98]"
               loading="eager"
               fetchPriority="high"
               decoding="async"
