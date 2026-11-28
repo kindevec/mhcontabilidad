@@ -15,9 +15,12 @@ export interface SiteConfig {
   };
   systemUrl: string;
   location: {
+    address: string;
     city: string;
     country: string;
     addressNote: string;
+    mapsUrl: string;
+    mapsEmbedUrl: string;
   };
   schedule: {
     weekdays: string;
@@ -53,9 +56,12 @@ export const siteConfig: SiteConfig = {
   },
   systemUrl: "https://tu-contabilidad.com/sistema",
   location: {
-    city: "Ecuador",
-    country: "Cobertura Nacional",
-    addressNote: "Atención telemática y presencial para autónomos, pymes y medianas empresas",
+    address: "Chordeleg E8-236 y Sarayacu",
+    city: "Quito",
+    country: "Ecuador",
+    addressNote: "Dirección Matriz · Atención presencial y telemática a nivel nacional",
+    mapsUrl: "https://maps.app.goo.gl/57SDYVdxSKbv2Kyw5?g_st=aw",
+    mapsEmbedUrl: "https://maps.google.com/maps?q=-0.2817984,-78.5191158&hl=es&z=17&output=embed",
   },
   schedule: {
     weekdays: "Lunes a Viernes: 08:30 – 18:00",

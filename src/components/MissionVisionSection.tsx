@@ -25,7 +25,7 @@ export const MissionVisionSection: React.FC = () => {
               </h3>
             </div>
 
-            <p className="text-sm sm:text-[15px] text-[#475569] leading-relaxed font-normal text-justify lg:text-left">
+            <p className="text-sm sm:text-[15px] text-[#475569] leading-relaxed font-normal text-justify">
               Impulsar el éxito de autónomos, Pymes y medianas empresas simplificando su gestión contable y fiscal. Brindando total tranquilidad y cumplimiento normativo, transformando los números en información estratégica, clara y accesible para que nuestros clientes tomen decisiones seguras y se enfoquen en hacer crecer su negocio.
             </p>
           </div>
@@ -60,7 +60,7 @@ export const MissionVisionSection: React.FC = () => {
               </h3>
             </div>
 
-            <p className="text-sm sm:text-[15px] text-[#475569] leading-relaxed font-normal text-justify lg:text-left">
+            <p className="text-sm sm:text-[15px] text-[#475569] leading-relaxed font-normal text-justify">
               Ser la firma contable y el aliado estratégico de referencia para el tejido empresarial y los profesionales independientes, reconocidos por redefinir la confianza financiera a través de la innovación, la claridad absoluta y una cercanía que impulsa el desarrollo sostenible de cada negocio.
             </p>
           </div>

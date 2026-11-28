@@ -25,7 +25,7 @@ const pillars: PillarItem[] = [
   },
   {
     id: 'tributario',
-    title: 'BLINDAJE TRIBUTARIO',
+    title: 'PROTECCIÓN TRIBUTARIA',
     subtitle: 'Cumplimiento SRI y declaraciones a tiempo',
     icon: ShieldCheck,
     clipPathDesktop: 'polygon(0% 8%, 100% 0%, 100% 100%, 0% 92%)',

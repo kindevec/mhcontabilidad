@@ -41,12 +41,12 @@ export const servicesData: ServiceItem[] = [
     whatsappMessage: 'Hola MH Contabilidad / Ing. Mónica Herrera, requiero informacion sobre el servicio de Contabilidad General y Orden Financiero.',
   },
 
-  // 2. Impuestos y Blindaje Fiscal
+  // 2. Impuestos y Protección Tributaria
   {
     id: 'impuestos-blindaje-fiscal',
     category: 'tributario',
     categoryLabel: 'Impuestos y Blindaje',
-    title: 'Impuestos y Blindaje Fiscal',
+    title: 'Impuestos y Protección Tributaria',
     tagline: 'Duerme tranquilo sabiendo que cumples las normas y proteges tu capital.',
     description: 'Preparamos y presentamos tus obligaciones tributarias a tiempo, optimizamos deducciones legales y te respaldamos activamente ante la autoridad fiscal.',
     iconName: 'ShieldCheck',
@@ -69,7 +69,7 @@ export const servicesData: ServiceItem[] = [
       'Optimización Legal: deducciones y beneficios aplicados con rigor',
       'Respaldo ante el Fisco: atención a requerimientos y auditorías',
     ],
-    whatsappMessage: 'Hola MH Contabilidad / Ing. Mónica Herrera, requiero asesoria sobre Impuestos y Blindaje Fiscal para mi negocio.',
+    whatsappMessage: 'Hola MH Contabilidad / Ing. Mónica Herrera, requiero asesoria sobre Impuestos y Protección Tributaria para mi negocio.',
   },
 
   // 3. Consultoría y Estrategia de Crecimiento

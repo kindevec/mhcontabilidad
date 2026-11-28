@@ -170,20 +170,27 @@ export const ContactSection: React.FC = () => {
                 </div>
 
                 {/* Cobertura y Ubicación */}
-                <div className="flex items-start gap-3.5 p-3.5 bg-white rounded-xl border border-slate-200/80">
+                <a
+                  href={siteConfig.location.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-3.5 p-3.5 bg-white rounded-xl border border-slate-200/80 hover:border-[#FC6412]/50 transition-colors"
+                >
                   <div className="p-2.5 rounded-lg bg-orange-50 text-[#FC6412] shrink-0">
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div className="space-y-1">
                     <strong className="block text-[11px] uppercase tracking-wider text-slate-500">
-                      Área de Cobertura
+                      Dirección Matriz
                     </strong>
-                    <p className="text-xs font-semibold text-[#172B3A]">{siteConfig.location.country}</p>
+                    <p className="text-xs font-semibold text-[#172B3A]">
+                      {siteConfig.location.address}
+                    </p>
                     <p className="text-slate-500 text-[11px] leading-relaxed">
-                      {siteConfig.location.addressNote}
+                      {siteConfig.location.city}, {siteConfig.location.country} · {siteConfig.location.addressNote}
                     </p>
                   </div>
-                </div>
+                </a>
 
                 {/* Horario de Atención */}
                 <div className="flex items-start gap-3.5 p-3.5 bg-white rounded-xl border border-slate-200/80">

@@ -113,12 +113,13 @@ export const ContactPage: React.FC = () => {
         titleLine1="Contacto y"
         titleHighlight="Asesoría Inmediata con Especialistas"
         titleClassName="md:text-[clamp(1.45rem,1.85vw,2.25rem)]"
-        description="Comuníquese directamente con el equipo de MH Contabilidad. Atendemos sus requerimientos contables, declaraciones SRI, IESS, Super de Companías y consultas financieras en todo Ecuador."
+        description="Comuníquese directamente con el equipo de MH Contabilidad. Atendemos sus requerimientos contables, declaraciones SRI, IESS, Superintendencia de Compañías y consultas financieras en todo Ecuador."
         image={contactHeroImg}
         imageAlt="Atención y asesoría contable profesional MH Contabilidad"
         imageClassName="w-full h-full object-cover object-center md:object-[85%_center]"
         mobileContainerHeightClassName="h-[310px] xs:h-[335px] sm:h-[360px]"
         mobileImageClassName="object-[95%_center]"
+        diagonalOffset={-35}
       >
         {/* Accesos Rápidos */}
         <div className="pt-4 flex flex-wrap items-center justify-center gap-3 w-full">
@@ -197,27 +198,35 @@ export const ContactPage: React.FC = () => {
                 </div>
 
                 {/* 4. Sede & Cobertura */}
-                <div className="bg-[#005BB2] hover:bg-[#004e9a] text-white rounded-2xl sm:rounded-3xl p-3.5 xs:p-4 sm:p-6 flex flex-col items-center justify-center text-center space-y-1.5 sm:space-y-2 border border-blue-600/40 shadow-sm transition-all duration-300 group">
+                <a
+                  href={siteConfig.location.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-[#005BB2] hover:bg-[#004e9a] text-white rounded-2xl sm:rounded-3xl p-3.5 xs:p-4 sm:p-6 flex flex-col items-center justify-center text-center space-y-1.5 sm:space-y-2 border border-blue-600/40 shadow-sm transition-all duration-300 group"
+                >
                   <MapPin className="w-6 h-6 sm:w-8 sm:h-8 text-[#FC6412] group-hover:scale-110 transition-transform duration-300 stroke-[2.2]" />
                   <h4 className="text-xs sm:text-base font-bold text-white">
-                    Sede
+                    Dirección Matriz
                   </h4>
                   <p className="text-[10px] sm:text-[13px] text-blue-100 font-medium leading-tight">
-                    Quito · Guayaquil · Ecuador
+                    {siteConfig.location.address}
+                    <span className="block text-[9px] sm:text-[11px] text-blue-200/90 mt-0.5">
+                      {siteConfig.location.city}, {siteConfig.location.country}
+                    </span>
                   </p>
-                </div>
+                </a>
 
               </div>
 
               {/* Mapa Google Maps Interactivo a ancho completo en móvil y encuadrado en desktop */}
               <div className="-mx-4 sm:mx-0 rounded-none overflow-hidden border-y sm:border border-slate-300 shadow-md h-80 sm:h-96 lg:h-[400px] relative">
                 <iframe
-                  title="Ubicación y Cobertura MH Contabilidad Ecuador"
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d255347.3486337226!2d-78.58550186981882!3d-0.1865988878906963!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x91d59a4002422c9f%3A0x44b4b6930f5e2e7f!2sQuito%2C%20Ecuador!5e0!3m2!1ses!2sec!4v1700000000000!5m2!1ses!2sec"
+                  title="Ubicación Matriz MH Contabilidad - Chordeleg E8-236 y Sarayacu, Quito"
+                  src={siteConfig.location.mapsEmbedUrl}
                   width="100%"
                   height="100%"
                   style={{ border: 0 }}
-                  allowFullScreen={false}
+                  allowFullScreen
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   className="w-full h-full"
@@ -382,7 +391,7 @@ export const ContactPage: React.FC = () => {
                       className="w-full px-0 py-2.5 bg-transparent border-0 border-b border-slate-300 text-sm font-medium text-[#172B3A] focus:outline-none focus:ring-0 focus:border-[#FC6412] cursor-pointer"
                     >
                       <option value="Contabilidad General y Orden Financiero">Contabilidad General y Orden Financiero</option>
-                      <option value="Impuestos y Blindaje Fiscal">Impuestos y Blindaje Fiscal</option>
+                      <option value="Impuestos y Protección Tributaria">Impuestos y Protección Tributaria</option>
                       <option value="Consultoría y Estrategia de Crecimiento">Consultoría y Estrategia de Crecimiento</option>
                       <option value="Gestión de Nómina y Soporte Laboral">Gestión de Nómina y Soporte Laboral</option>
                       <option value="Tecnología, Facturación y Firmas Electrónicas">Tecnología, Facturación y Firmas Electrónicas</option>

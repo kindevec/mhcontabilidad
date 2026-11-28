@@ -3,14 +3,15 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { siteConfig } from '../data/siteConfig';
-import mhHeroBannerImg from '../assets/images/mh_banner_hero_oficial.webp?v=10';
+import mhHeroBannerImg from '../assets/images/mh_hero_inicio.webp';
+import mhHeroBannerMobileImg from '../assets/images/mh_hero_inicio_mobile.webp';
 
 export const HeroSection: React.FC = () => {
   const whatsappUrl = `https://wa.me/${siteConfig.phone.whatsappNumber}?text=${encodeURIComponent('Hola Ing. Mónica Herrera / MH Contabilidad, deseo cotizar una asesoría contable y tributaria personalizada.')}`;
 
   return (
     <section
-      className="relative w-full overflow-hidden bg-[#0A131F] md:min-h-[clamp(590px,43vw,1600px)]"
+      className="relative w-full overflow-hidden bg-[#0A131F] md:min-h-[560px] lg:min-h-[620px] xl:min-h-[660px] 2xl:min-h-[700px]"
       aria-label="Presentación principal de MH Contabilidad"
     >
       {/* ============================================================== */}
@@ -52,7 +53,7 @@ export const HeroSection: React.FC = () => {
         {/* Imagen inferior en móvil: muestra el banner completo al 100% (logos inferiores y manos) */}
         <div className="w-full relative overflow-hidden bg-white">
           <img
-            src={mhHeroBannerImg}
+            src={mhHeroBannerMobileImg}
             alt="Servicios tributarios en Ecuador - MH Contabilidad"
             className="w-full h-auto block select-none"
             loading="eager"
@@ -73,7 +74,7 @@ export const HeroSection: React.FC = () => {
             <img
               src={mhHeroBannerImg}
               alt="Servicios tributarios en Ecuador - MH Contabilidad"
-              className="w-full h-full object-cover object-[center_top] translate-y-5 md:translate-y-6 select-none filter brightness-[0.98]"
+              className="w-full h-full object-cover object-[right_bottom] pt-[52px] lg:pt-[64px] bg-[#E2E8F0] select-none filter brightness-[0.98]"
               loading="eager"
               fetchPriority="high"
               decoding="async"
@@ -96,19 +97,19 @@ export const HeroSection: React.FC = () => {
 
             {/* Polígono oscuro principal izquierdo (#0A131F) */}
             <polygon
-              points="0,0 260,0 360,650 0,650"
+              points="0,0 305,0 445,650 0,650"
               fill="#0A131F"
             />
 
             {/* Franja continua azul a lo largo de toda la diagonal recta */}
             <polygon
-              points="266,0 286,0 386,650 366,650"
+              points="311,0 331,0 471,650 451,650"
               fill="#005BB2"
             />
 
             {/* Franja continua naranja MH completa, nítida e ininterrumpida de extremo a extremo */}
             <polygon
-              points="260,0 266,0 366,650 360,650"
+              points="305,0 311,0 451,650 445,650"
               fill="#FC6412"
             />
 
@@ -118,34 +119,34 @@ export const HeroSection: React.FC = () => {
           </svg>
         </div>
 
-        <div className="relative z-10 max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-center md:min-h-[clamp(590px,43vw,1600px)]">
+        <div className="relative z-10 max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 xl:gap-10 items-center min-h-[560px] lg:min-h-[620px] xl:min-h-[660px] 2xl:min-h-[700px]">
             
             {/* Columna Izquierda: Información oficial centrada sobre el fondo oscuro con holgura respecto a la diagonal */}
-            <div className="md:col-span-5 lg:col-span-5 xl:col-span-4 pt-24 md:pt-26 lg:pt-28 pb-8 md:pb-10 space-y-4 text-center flex flex-col items-center justify-center max-w-[360px] sm:max-w-[390px] lg:max-w-[410px] xl:max-w-[430px] mx-auto md:mx-0 md:-translate-x-3 lg:-translate-x-5 xl:-translate-x-6 2xl:-translate-x-8">
+            <div className="md:col-span-6 lg:col-span-5 xl:col-span-5 pt-28 md:pt-30 lg:pt-32 pb-8 md:pb-12 lg:pb-16 space-y-4 sm:space-y-5 text-center flex flex-col items-center justify-center max-w-lg lg:max-w-xl xl:max-w-2xl mx-auto md:mx-0 md:-translate-x-6 lg:-translate-x-9 xl:-translate-x-12 2xl:-translate-x-14">
               {/* Título Principal con salto de línea tras 'Contable' */}
-              <h1 className="text-2xl xs:text-[26px] sm:text-3xl md:text-[clamp(1.5rem,1.9vw,2.25rem)] font-black text-white tracking-tight leading-[1.18] text-center text-balance">
+              <h1 className="text-2xl xs:text-[26px] sm:text-3xl md:text-[clamp(1.6rem,2.1vw,2.5rem)] font-black text-white tracking-tight leading-[1.16] text-center text-balance">
                 <span className="block">Tu Respaldo Contable</span>
                 <span className="text-[#38BDF8] block mt-1 sm:mt-2">Tu Impulso Estratégico</span>
               </h1>
 
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-[320px] sm:max-w-[360px] lg:max-w-[390px] mx-auto text-center text-pretty">
-                Asesoría contable, tributaria y financiera especializada para autónomos, pymes y empresas en Ecuador. Blindaje fiscal y cumplimiento riguroso ante el SRI.
+              <p className="text-xs sm:text-sm md:text-base text-slate-300 leading-relaxed max-w-lg lg:max-w-xl mx-auto text-center text-pretty">
+                Asesoría contable y financiera para autónomos, pymes y empresas en Ecuador, con protección tributaria y cumplimiento riguroso ante el SRI.
               </p>
 
-              <div className="pt-2 w-full flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+              <div className="pt-4 w-full flex flex-wrap items-center justify-center gap-3">
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-[#FC6412] hover:bg-[#e05308] hover:-translate-y-0.5 active:translate-y-0 shadow-md hover:shadow-lg transition-all duration-200 shrink-0"
+                  className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-bold text-white bg-[#FC6412] hover:bg-[#e05308] hover:-translate-y-0.5 active:translate-y-0 shadow-md hover:shadow-lg transition-all duration-200 shrink-0"
                 >
                   <WhatsAppIcon className="w-4 h-4 shrink-0" />
                   <span>Cotizar Asesoría</span>
                 </a>
                 <Link
                   to="/servicios"
-                  className="inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-[#FC6412] hover:bg-[#e05308] hover:-translate-y-0.5 active:translate-y-0 shadow-md hover:shadow-lg transition-all duration-200 shrink-0"
+                  className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-bold text-white bg-[#FC6412] hover:bg-[#e05308] hover:-translate-y-0.5 active:translate-y-0 shadow-md hover:shadow-lg transition-all duration-200 shrink-0"
                 >
                   <span>Conocer Servicios</span>
                   <ArrowRight className="w-4 h-4 shrink-0" />
@@ -154,7 +155,7 @@ export const HeroSection: React.FC = () => {
             </div>
 
             {/* Columna Derecha: Área libre diáfana que deja lucir el banner integrado en toda la altura del fondo */}
-            <div className="hidden md:block md:col-span-7 lg:col-span-8 xl:col-span-8 min-h-[460px] pointer-events-none" aria-hidden="true" />
+            <div className="hidden md:block md:col-span-6 lg:col-span-7 xl:col-span-7 min-h-[400px] pointer-events-none" aria-hidden="true" />
 
           </div>
         </div>

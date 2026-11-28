@@ -232,7 +232,7 @@ export const LeaveNumbersSection: React.FC = () => {
           </div>
 
           {/* Lado Derecho (Fondo Azul Marino Oscuro #002D5A): Logo oficial de MH del header y datos de contacto */}
-          <div className="lg:col-span-5 bg-[#002D5A] p-6 sm:p-10 lg:p-12 text-white flex flex-col justify-between text-left space-y-8">
+          <div className="lg:col-span-5 bg-[#002D5A] p-6 sm:p-10 lg:p-12 text-white flex flex-col justify-center gap-4 lg:gap-5 text-left">
             
             <div className="space-y-4">
               {/* Logo Oficial de MH Contabilidad (el mismo del Header) */}
@@ -240,55 +240,55 @@ export const LeaveNumbersSection: React.FC = () => {
                 <MHLogo variant="light" className="justify-start" />
               </div>
 
-              <p className="text-xs sm:text-sm text-blue-100/90 leading-relaxed font-normal">
+              <p className="text-xs sm:text-sm text-blue-100/90 leading-relaxed font-normal text-justify">
                 No solo gestionamos tu contabilidad; te brindamos orden, asesoría oportuna y tranquilidad fiscal para que te enfoques en hacer crecer tu negocio.
               </p>
             </div>
 
             {/* Lista de Contacto con íconos circulares naranjas/dorados */}
-            <div className="space-y-4 pt-2">
+            <div className="space-y-5 sm:space-y-6">
               
               {/* 1. Ubicación */}
               <div className="flex items-start gap-3.5">
-                <div className="w-9 h-9 rounded-full bg-[#FC6412] flex items-center justify-center shrink-0 shadow-md">
+                <div className="w-10 h-10 rounded-full bg-[#FC6412] flex items-center justify-center shrink-0 shadow-md">
                   <MapPin className="w-4 h-4 text-white" />
                 </div>
-                <div className="text-xs space-y-0.5">
+                <div className="text-xs sm:text-sm space-y-0.5">
                   <span className="font-bold text-white block">Ecuador — Cobertura Nacional</span>
-                  <span className="text-slate-300 text-[11px] block">Atención presencial y telemática para empresas</span>
+                  <span className="text-slate-300 text-xs block">Atención presencial y telemática para empresas</span>
                 </div>
               </div>
 
               {/* 2. Horario */}
               <div className="flex items-start gap-3.5">
-                <div className="w-9 h-9 rounded-full bg-[#FC6412] flex items-center justify-center shrink-0 shadow-md">
+                <div className="w-10 h-10 rounded-full bg-[#FC6412] flex items-center justify-center shrink-0 shadow-md">
                   <Clock className="w-4 h-4 text-white" />
                 </div>
-                <div className="text-xs space-y-0.5">
+                <div className="text-xs sm:text-sm space-y-0.5">
                   <span className="font-bold text-white block">Lun - Vie: 08:30 AM – 06:00 PM</span>
-                  <span className="text-slate-300 text-[11px] block">Sáb: 09:00 AM – 01:00 PM (Citas programadas)</span>
+                  <span className="text-slate-300 text-xs block">Sáb: 09:00 AM – 01:00 PM (Citas programadas)</span>
                 </div>
               </div>
 
               {/* 3. Teléfono / WhatsApp */}
               <div className="flex items-start gap-3.5">
-                <div className="w-9 h-9 rounded-full bg-[#FC6412] flex items-center justify-center shrink-0 shadow-md">
+                <div className="w-10 h-10 rounded-full bg-[#FC6412] flex items-center justify-center shrink-0 shadow-md">
                   <Phone className="w-4 h-4 text-white" />
                 </div>
-                <div className="text-xs space-y-0.5">
+                <div className="text-xs sm:text-sm space-y-0.5">
                   <span className="font-bold text-white block">{siteConfig.phone.display}</span>
-                  <span className="text-slate-300 text-[11px] block">Línea directa y atención por WhatsApp</span>
+                  <span className="text-slate-300 text-xs block">Línea directa y atención por WhatsApp</span>
                 </div>
               </div>
 
               {/* 4. Correo Electrónico */}
               <div className="flex items-start gap-3.5">
-                <div className="w-9 h-9 rounded-full bg-[#FC6412] flex items-center justify-center shrink-0 shadow-md">
+                <div className="w-10 h-10 rounded-full bg-[#FC6412] flex items-center justify-center shrink-0 shadow-md">
                   <Mail className="w-4 h-4 text-white" />
                 </div>
-                <div className="text-xs space-y-0.5">
+                <div className="text-xs sm:text-sm space-y-0.5">
                   <span className="font-bold text-white block">{siteConfig.email.general}</span>
-                  <span className="text-slate-300 text-[11px] block">Consultas generales y propuestas formales</span>
+                  <span className="text-slate-300 text-xs block">Consultas generales y propuestas formales</span>
                 </div>
               </div>
 

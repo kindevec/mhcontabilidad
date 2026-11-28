@@ -235,6 +235,7 @@ export const OnlineServicesPage: React.FC<OnlineServicesPageProps> = ({ initialT
         imageClassName="object-cover object-center md:object-[center_60%]"
         mobileContainerHeightClassName="h-[290px] xs:h-[315px] sm:h-[340px]"
         mobileImageClassName="object-[90%_center]"
+        diagonalOffset={-35}
       >
         {/* Accesos Rápidos */}
         <div className="pt-4 flex flex-wrap items-center justify-center gap-3 w-full">

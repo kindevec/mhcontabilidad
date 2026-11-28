@@ -224,22 +224,25 @@ export const Footer: React.FC = () => {
             <div className="space-y-2 sm:space-y-2.5 text-[11px] sm:text-[12.5px] font-medium">
               
               {/* Ubicación */}
-              <motion.div
+              <motion.a
+                href={siteConfig.location.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 whileHover={{ x: 3 }}
-                className="flex items-start gap-2 sm:gap-2.5 group cursor-default select-none"
+                className="flex items-start gap-2 sm:gap-2.5 group cursor-pointer"
               >
                 <div className="relative w-6 h-6 sm:w-7 sm:h-7 rounded-md sm:rounded-lg bg-gradient-to-tr from-[#FC6412] via-[#FF7A29] to-[#E05308] flex items-center justify-center shrink-0 shadow-xs mt-0.5">
                   <MapPin className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-white stroke-[2.4]" />
                 </div>
                 <div className="leading-snug pt-0.5">
-                  <span className="text-slate-200 block font-semibold">
-                    {siteConfig.location.city} · {siteConfig.location.country}
+                  <span className="text-slate-200 group-hover:text-white transition-colors block font-semibold">
+                    {siteConfig.location.address}
                   </span>
                   <span className="text-[10px] text-slate-400 block pt-0.5">
-                    {siteConfig.location.addressNote}
+                    {siteConfig.location.city}, {siteConfig.location.country} · {siteConfig.location.addressNote}
                   </span>
                 </div>
-              </motion.div>
+              </motion.a>
 
               {/* Fila compacta de Teléfono y Email */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2">

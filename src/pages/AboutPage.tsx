@@ -25,8 +25,8 @@ import { motion } from 'motion/react';
 import { PageHero } from '../components/PageHero';
 import { MissionVisionSection } from '../components/MissionVisionSection';
 import { WhyChooseUsSection } from '../components/WhyChooseUsSection';
-import consultingTeamImg from '../assets/images/nosotros_equipo_institucional_hero.webp?v=21';
-import consultingTeamMobileImg from '../assets/images/nosotros_equipo_institucional_hero_movil.webp?v=1';
+import consultingTeamImg from '../assets/images/nosotros_hero_mh.webp';
+import consultingTeamMobileImg from '../assets/images/nosotros_hero_mh_mobile.webp';
 import ordenPlanificacionImg from '../assets/images/nuestro_orden_planificacion.jpg';
 import ordenPuzzleImg from '../assets/images/nuestro_orden_puzzle.jpg';
 import ordenManosImg from '../assets/images/nuestro_orden_equipo_manos.jpg';
@@ -60,7 +60,7 @@ const commercialValues = [
   },
   {
     icon: FileCheck2,
-    title: 'BLINDAJE TRIBUTARIO',
+    title: 'PROTECCIÓN TRIBUTARIA',
     description: 'Control contable que protege tu patrimonio, evita multas y brinda absoluta paz mental.',
   },
 ];
@@ -77,11 +77,11 @@ export const AboutPage: React.FC = () => {
         description={`Firma de servicios contables y fiscales diseñada para ser el respaldo estratégico de pymes, medianas y grandes empresas en Ecuador bajo el liderazgo de la ${siteConfig.representative}.`}
         image={consultingTeamImg}
         mobileImage={consultingTeamMobileImg}
-        imageAlt="Equipo de consultoría contable MH Contabilidad"
-        imageClassName="object-cover object-[center_35%]"
-        mobileImageClassName="object-cover object-[center_top]"
-        mobileContainerHeightClassName="h-72 xs:h-80 sm:h-96"
-        diagonalOffset={-10}
+        imageAlt="MH Contabilidad - Servicios Contables y Asesoría Tributaria"
+        imageClassName="object-cover object-[right_bottom] pt-[60px] lg:pt-[72px] bg-[#002255]"
+        mobileImageClassName="object-cover object-center"
+        mobileContainerHeightClassName="aspect-[4/3]"
+        diagonalOffset={-35}
       >
         {/* Accesos Rápidos */}
         <div className="pt-4 flex flex-wrap items-center justify-center gap-3 w-full">
@@ -183,7 +183,7 @@ export const AboutPage: React.FC = () => {
               </h2>
 
               {/* Textos Oficiales Solicitados */}
-              <div className="space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed font-normal text-justify lg:text-left">
+              <div className="space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed font-normal text-justify">
                 <p>
                   En el mundo de los negocios, detrás de cada gran idea, de cada pyme que se consolida y de cada mediana empresa que se expande, hay una realidad inevitable: <strong>los números</strong>. Sin embargo, sabemos que tú no fundaste tu negocio para pasar horas ordenando facturas, descifrando leyes fiscales complejas o preocupándote por sorpresas de última hora con los impuestos.
                 </p>
@@ -212,7 +212,7 @@ export const AboutPage: React.FC = () => {
                 <div className="flex flex-col items-center text-center gap-2 group">
                   <Shield className="w-8 h-8 text-[#FC6412] group-hover:scale-110 transition-transform duration-300" />
                   <h4 className="text-xs sm:text-sm font-bold text-[#172B3A] leading-snug">
-                    Blindaje Tributario SRI
+                    Protección Tributaria
                   </h4>
                 </div>
 

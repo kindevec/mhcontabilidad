@@ -31,11 +31,11 @@ const officialServices: ServiceCardData[] = [
   },
   {
     id: 'impuestos-blindaje-fiscal',
-    title: 'Impuestos y Blindaje Fiscal',
+    title: 'Impuestos y Protección Tributaria',
     tagline: 'Duerme tranquilo sabiendo que cumples las normas y proteges tu capital.',
     img: fiscalImg,
     whatsappMessage:
-      'Hola MH Contabilidad, requiero asesoria sobre Impuestos y Blindaje Fiscal para mi negocio.',
+      'Hola MH Contabilidad, requiero asesoria sobre Impuestos y Protección Tributaria para mi negocio.',
     detailsUrl: '/servicios',
   },
   {
