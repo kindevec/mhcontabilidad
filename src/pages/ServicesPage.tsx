@@ -103,7 +103,7 @@ export const ServicesPage: React.FC = () => {
       <PageHero
         titleLine1="Nuestros Servicios"
         titleHighlight="y Soluciones Integrales"
-        description="Garantizamos el estricto cumplimiento tributario ante el SRI y proporcionamos orden contable y financiero a empresas y autónomos en Ecuador."
+        description="Garantizamos el estricto cumplimiento tributario ante el SRI y proporcionamos orden contable y financiero a empresas y personas naturales en Ecuador."
         image={heroImg}
         imageAlt="Servicios contables y tributarios profesionales en Ecuador"
         imageClassName="w-full h-full object-cover object-center"
@@ -182,7 +182,7 @@ export const ServicesPage: React.FC = () => {
               Preguntas Frecuentes sobre la Gestión Contable
             </h2>
             <p className="text-sm text-[#64748B] max-w-xl mx-auto">
-              Respuestas directas a las consultas más habituales de autónomos, pymes y empresas en Ecuador.
+              Respuestas directas a las consultas más habituales de personas naturales, pymes y empresas en Ecuador.
             </p>
           </div>
 

@@ -55,7 +55,7 @@ export const HomePage: React.FC = () => {
                   Nuestros servicios
                 </h2>
                 <p className="text-sm sm:text-base text-[#64748B] leading-relaxed max-w-xl">
-                  Acompañamos a autónomos, pymes, medianas y grandes empresas con orden contable riguroso, blindaje tributario y herramientas tecnológicas avanzadas.
+                  Acompañamos a personas naturales, pymes, medianas y grandes empresas con orden contable riguroso, blindaje tributario y herramientas tecnológicas avanzadas.
                 </p>
 
                 <div className="pt-2 flex justify-center">
@@ -133,7 +133,7 @@ export const HomePage: React.FC = () => {
                     </p>
 
                     <p className="text-xs text-slate-100 leading-relaxed font-normal text-justify">
-                      Somos una firma de servicios contables y fiscales diseñada específicamente para ser el respaldo de autónomos, pymes y medianas empresas. Nos alejamos del modelo del contador tradicional y distante que solo aparece a final de mes. Nos convertimos en tus aliados estratégicos cotidianos, combinando el máximo rigor técnico con un trato cercano, humano y sin tecnicismos difíciles de entender.
+                      Somos una firma de servicios contables y fiscales diseñada específicamente para ser el respaldo de personas naturales, pymes y medianas empresas. Nos alejamos del modelo del contador tradicional y distante que solo aparece a final de mes. Nos convertimos en tus aliados estratégicos cotidianos, combinando el máximo rigor técnico con un trato cercano, humano y sin tecnicismos difíciles de entender.
                     </p>
 
                     <div className="pt-2 flex flex-wrap items-center justify-center gap-2.5">
@@ -230,7 +230,7 @@ export const HomePage: React.FC = () => {
                     </p>
 
                     <p className="text-[13px] text-slate-100 leading-relaxed font-normal text-justify">
-                      Somos una firma de servicios contables y fiscales diseñada específicamente para ser el respaldo de autónomos, pymes y medianas empresas. Nos alejamos del modelo del contador tradicional y distante que solo aparece a final de mes. Nos convertimos en tus aliados estratégicos cotidianos, combinando el máximo rigor técnico con un trato cercano, humano y sin tecnicismos difíciles de entender.
+                      Somos una firma de servicios contables y fiscales diseñada específicamente para ser el respaldo de personas naturales, pymes y medianas empresas. Nos alejamos del modelo del contador tradicional y distante que solo aparece a final de mes. Nos convertimos en tus aliados estratégicos cotidianos, combinando el máximo rigor técnico con un trato cercano, humano y sin tecnicismos difíciles de entender.
                     </p>
 
                     {/* Botones de acción completos cuadrados centrados */}

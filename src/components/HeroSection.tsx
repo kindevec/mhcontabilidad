@@ -131,7 +131,7 @@ export const HeroSection: React.FC = () => {
               </h1>
 
               <p className="text-xs sm:text-sm md:text-base text-slate-300 leading-relaxed max-w-lg lg:max-w-xl mx-auto text-center text-pretty">
-                Asesoría contable y financiera para autónomos, pymes y empresas en Ecuador, con protección tributaria y cumplimiento riguroso ante el SRI.
+                Asesoría contable y financiera para personas naturales, pymes y empresas en Ecuador, con protección tributaria y cumplimiento riguroso ante el SRI.
               </p>
 
               <div className="pt-4 w-full flex flex-wrap items-center justify-center gap-3">

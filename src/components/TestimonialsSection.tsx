@@ -176,7 +176,7 @@ export const TestimonialsSection: React.FC = () => {
             ¿Qué opinan nuestros clientes?
           </h2>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl mx-auto">
-            Empresarios, pymes y autónomos que confían su tranquilidad financiera y cumplimiento fiscal en MH Contabilidad.
+            Empresarios, pymes y personas naturales que confían su tranquilidad financiera y cumplimiento fiscal en MH Contabilidad.
           </p>
         </div>
 
