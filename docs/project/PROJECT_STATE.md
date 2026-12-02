@@ -1,6 +1,6 @@
 # Estado del proyecto — MHContabilidad
 
-> Corte: 2026-11-21 · Nivel de confianza: alto (verificado contra endpoints reales de Perseo ERP y compilación TypeScript/Vite).
+> Corte: 2026-12-01 · Nivel de confianza: alto (compilación TypeScript verificada tras el último cambio).
 
 ## Resumen ejecutivo
 - Objetivo de la iteración: Implementación del **Portal de Proveedores** con consultas en tiempo real de cuentas por pagar (CxP), historial de pagos y comprobantes de retención con Perseo ERP.
@@ -17,6 +17,7 @@
 | Tipado TypeScript y Build | Verificado | `npx tsc --noEmit` y `npm run build` sin errores | Ninguno |
 
 ## Trabajo realizado recientemente
+- Reubicada la sección de prueba **solo en entorno local** (`import.meta.env.DEV` o `localhost`/`127.0.0.1`) en [OnlineServicesPage.tsx](file:///d:/Codespace/Kindev/Trabajos/MHContabilidad/src/pages/OnlineServicesPage.tsx) justo debajo del Hero y encima del módulo "Consulte sus Comprobantes y Estado Contable", con `<iframe>` embebido hacia `https://tu-contabilidad.com/sistema` y botón de respaldo.
 - Implementado el **Portal de Proveedores** con 4 tipos de consultas contables:
   1. Estado de Cuenta y Cuentas por Pagar (CxP): saldo pendiente, total facturado y pagado.
   2. Historial de Pagos Recibidos: comprobantes de egreso con detalle de facturas pagadas.

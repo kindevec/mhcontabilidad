@@ -1,6 +1,6 @@
 # Informe de pruebas — MHContabilidad
 
-> Última ejecución registrada: 2026-11-21.
+> Última ejecución registrada: 2026-12-01.
 
 ## Resumen más reciente
 - Fecha de ejecución: 2026-11-21.
@@ -11,6 +11,8 @@
 ## Registro de ejecuciones (añadir cada ejecución real)
 | Fecha | Comando exacto | Entorno / referencia Git | Resultado | Evidencia | Observaciones |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-01 | `npx tsc --noEmit` | Local Windows Node.js | PASÓ | Salida limpia con código 0 tras reubicar sección embebida debajo del Hero en `OnlineServicesPage.tsx` | Prueba visual/login en iframe pendiente en navegador |
+| 2026-12-01 | `npx tsc --noEmit` | Local Windows Node.js | PASÓ | Salida limpia con código 0 tras editar `OnlineServicesPage.tsx` | Prueba visual/login en iframe pendiente en navegador |
 | 2026-11-22 | `npm run lint` & `npm run build` | Local Node.js + Vite 8 | PASÓ | Cero errores TS; bundle generado en 986ms | Validación cruzada LOPDP |
 | 2026-11-22 | Pruebas live `/api/perseo/query` (4 casos) | Backend Express (puerto 3015) | PASÓ | Sin ref -> 403 `CROSS_VALIDATION_REQUIRED`; ref errónea -> 403 `VERIFICATION_FAILED`; cliente `1400592307001` (`estado_cuenta`, ref `259`) -> 200; proveedor `1790554295001` (`proveedor_cxp`, ref `1209`) -> 200 | Bloqueo efectivo en backend |
 | 2026-11-21 | `npx tsc --noEmit` | Local Node.js | PASÓ | Cero errores en `server.ts`, `OnlineServicesPage.tsx`, `types/index.ts` | Tipos coherentes para Proveedores |

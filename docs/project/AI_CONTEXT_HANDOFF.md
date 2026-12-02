@@ -1,6 +1,6 @@
 # AI Context Handoff — MHContabilidad
 
-> Corte de contexto: 2026-11-20. Estado: **Verificado y operativo**.
+> Corte de contexto: 2026-12-01. Estado: **Verificado y operativo**.
 
 ## Qué es este proyecto
 - Plataforma web y portal de clientes para el estudio contable MH Contabilidad.
@@ -20,6 +20,7 @@
 - Verificación TypeScript: `npx tsc --noEmit`
 
 ## Trabajo más reciente
+- Reubicada la sección de prueba solo local (`isLocalEnv`) en [OnlineServicesPage.tsx](file:///d:/Codespace/Kindev/Trabajos/MHContabilidad/src/pages/OnlineServicesPage.tsx) debajo del Hero y arriba de "Consulte sus Comprobantes y Estado Contable", con `<iframe>` a `siteConfig.systemUrl` (`https://tu-contabilidad.com/sistema`) y botón de respaldo.
 - Integración completada de los 8 tipos de consultas contables hacia Perseo ERP.
 - Reemplazo total de la redirección a WhatsApp por un visor interactivo integrado en la misma página web.
 - Soporte para desglosar productos de facturas, ver retenciones de IVA/Fuente y resumir estado de cartera.

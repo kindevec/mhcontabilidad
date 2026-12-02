@@ -2,6 +2,11 @@
 
 > Siguiendo la idea de un changelog legible. No inferir cambios sin revisar Git/código. Creado: 2026-11-20.
 
+## [Unreleased] - 2026-12-01
+
+### Añadido (Solo entorno local / prueba)
+- **Prueba de Perseo Web embebido**: Añadida sección condicional (`isLocalEnv`: `import.meta.env.DEV` o `localhost`/`127.0.0.1`) en [OnlineServicesPage.tsx](file:///d:/Codespace/Kindev/Trabajos/MHContabilidad/src/pages/OnlineServicesPage.tsx) ubicada inmediatamente debajo del Hero y arriba de "Consulte sus Comprobantes y Estado Contable", con `<iframe>` hacia `siteConfig.systemUrl` (`https://tu-contabilidad.com/sistema`) y botón de respaldo **"Abrir sistema en nueva pestaña"**.
+
 ## [Unreleased] - 2026-11-21
 
 ### Eliminado
