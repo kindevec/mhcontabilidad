@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Search,
   Clock,
@@ -486,7 +487,8 @@ export const OnlineServicesPage: React.FC<OnlineServicesPageProps> = ({ initialT
                   </div>
                 )}
 
-                <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-center gap-4">
+                <div className="pt-4 border-t border-slate-200 flex flex-col items-center gap-3">
+                  <div className="flex flex-wrap items-center justify-center gap-4">
                   <button
                     type="submit"
                     disabled={isSearching}
@@ -520,6 +522,18 @@ export const OnlineServicesPage: React.FC<OnlineServicesPageProps> = ({ initialT
                       <span>Limpiar Consulta</span>
                     </button>
                   )}
+                  </div>
+                  <p className="text-[11px] text-slate-500 text-center">
+                    Validación protegida bajo la LOPDP. Consulte nuestra{' '}
+                    <Link to="/privacidad" className="text-[#005BB2] font-semibold hover:underline">
+                      Política de Privacidad
+                    </Link>{' '}
+                    y{' '}
+                    <Link to="/terminos" className="text-[#005BB2] font-semibold hover:underline">
+                      Términos de Uso
+                    </Link>
+                    .
+                  </p>
                 </div>
               </form>
             </div>

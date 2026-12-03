@@ -13,6 +13,8 @@ const AboutPage = lazy(() => import('./pages/AboutPage').then(m => ({ default: m
 const ServicesPage = lazy(() => import('./pages/ServicesPage').then(m => ({ default: m.ServicesPage })));
 const OnlineServicesPage = lazy(() => import('./pages/OnlineServicesPage').then(m => ({ default: m.OnlineServicesPage })));
 const ContactPage = lazy(() => import('./pages/ContactPage').then(m => ({ default: m.ContactPage })));
+const PrivacyPage = lazy(() => import('./pages/PrivacyPage').then(m => ({ default: m.PrivacyPage })));
+const TermsPage = lazy(() => import('./pages/TermsPage').then(m => ({ default: m.TermsPage })));
 
 const RouteLoadingFallback: React.FC = () => (
   <div className="min-h-[60vh] flex items-center justify-center bg-white" aria-hidden="true">
@@ -65,6 +67,24 @@ export default function App() {
             element={
               <Suspense fallback={<RouteLoadingFallback />}>
                 <ContactPage />
+              </Suspense>
+            }
+          />
+
+          {/* Rutas Legales: Privacidad y Términos (Diferido) */}
+          <Route
+            path="privacidad"
+            element={
+              <Suspense fallback={<RouteLoadingFallback />}>
+                <PrivacyPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="terminos"
+            element={
+              <Suspense fallback={<RouteLoadingFallback />}>
+                <TermsPage />
               </Suspense>
             }
           />

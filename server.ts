@@ -2,6 +2,7 @@ import express from 'express';
 import dotenv from 'dotenv';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { isValidIdentificacionFormat, matchesReferenceDocument } from './src/lib/securityValidation.js';
 
 dotenv.config();
 
@@ -13,127 +14,115 @@ const PORT = Number(process.env.PORT) || 3000;
 
 app.use(express.json());
 
-// In-memory audit log for inquiries (for compliance and record keeping)
-interface ContactSubmission {
-  folio: string;
-  nombreCompleto: string;
-  identificacion: string;
-  email: string;
-  telefono: string;
-  tipoConsulta: string;
-  mensaje: string;
-  timestamp: string;
+// Limitador de peticiones en memoria por IP (protege contra fuerza bruta en validación cruzada)
+const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
+
+function checkRateLimit(ip: string, maxRequests = 12, windowMs = 60_000): boolean {
+  const now = Date.now();
+  const entry = rateLimitMap.get(ip);
+  if (!entry || now > entry.resetAt) {
+    rateLimitMap.set(ip, { count: 1, resetAt: now + windowMs });
+    if (rateLimitMap.size > 5000) {
+      for (const [k, v] of rateLimitMap) {
+        if (now > v.resetAt) rateLimitMap.delete(k);
+      }
+    }
+    return true;
+  }
+  if (entry.count >= maxRequests) return false;
+  entry.count += 1;
+  return true;
 }
 
-const contactSubmissions: ContactSubmission[] = [];
-
-// Cache en memoria para optimizar respuestas de Perseo y no saturar el ERP
+// Cache en memoria con deduplicación de peticiones simultáneas (inFlight) para no saturar Perseo ERP
 interface MemoryCacheItem<T> {
   data: T | null;
   timestamp: number;
+  inFlight: Promise<T> | null;
 }
 const perseoCache = {
-  clientes: { data: null, timestamp: 0 } as MemoryCacheItem<any[]>,
-  proveedores: { data: null, timestamp: 0 } as MemoryCacheItem<any[]>,
-  pagos: { data: null, timestamp: 0 } as MemoryCacheItem<any[]>,
-  compras: { data: null, timestamp: 0 } as MemoryCacheItem<any[]>,
+  clientes: { data: null, timestamp: 0, inFlight: null } as MemoryCacheItem<any[]>,
+  proveedores: { data: null, timestamp: 0, inFlight: null } as MemoryCacheItem<any[]>,
+  pagos: { data: null, timestamp: 0, inFlight: null } as MemoryCacheItem<any[]>,
+  compras: { data: null, timestamp: 0, inFlight: null } as MemoryCacheItem<any[]>,
 };
 
 const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutos
 
-/**
- * Validación de dato cruzado (LOPDP):
- * Verifica si el número de comprobante ingresado coincide con algún registro del titular.
- * Soporta formato completo ("001-901-000000259"), secuencia ("000000259"), o sin ceros ("259").
- */
-function matchesReferenceDocument(
-  input: string,
-  candidates: Array<string | number | undefined | null>
-): boolean {
-  const cleanInput = input.trim().toUpperCase();
-  if (!cleanInput || cleanInput.length < 3) return false;
-  const inputNoZeros = cleanInput.replace(/^0+/, '');
-
-  for (const rawCand of candidates) {
-    if (rawCand === undefined || rawCand === null) continue;
-    const cand = String(rawCand).trim().toUpperCase();
-    if (!cand) continue;
-
-    if (cand === cleanInput) return true;
-
-    const lastPart = cand.includes('-') ? cand.split('-').pop() || cand : cand;
-    if (lastPart === cleanInput) return true;
-
-    const candNoZeros = lastPart.replace(/^0+/, '');
-    if (inputNoZeros.length >= 1 && candNoZeros === inputNoZeros) return true;
+async function getCachedList(
+  slot: MemoryCacheItem<any[]>,
+  label: string,
+  fetcher: () => Promise<any[]>
+): Promise<any[]> {
+  const now = Date.now();
+  if (slot.data && now - slot.timestamp < CACHE_TTL_MS) {
+    return slot.data;
   }
-  return false;
+  if (slot.inFlight) {
+    return slot.inFlight;
+  }
+  slot.inFlight = (async () => {
+    try {
+      const list = await fetcher();
+      slot.data = list;
+      slot.timestamp = Date.now();
+      return list;
+    } catch (err) {
+      console.warn(`[Perseo Proxy] Error obteniendo ${label}:`, err);
+      return slot.data || [];
+    } finally {
+      slot.inFlight = null;
+    }
+  })();
+  return slot.inFlight;
+}
+
+async function getCachedClientes(baseUrl: string, apiKey: string): Promise<any[]> {
+  return getCachedList(perseoCache.clientes, 'clientes', async () => {
+    const cr = await fetch(`${baseUrl}/api/clientes_consulta`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ api_key: apiKey, clienteid: '', clientescodigo: '', identificacion: '', contenido: '' }),
+    });
+    const cj = await cr.json();
+    return Array.isArray(cj.clientes) ? cj.clientes : [];
+  });
 }
 
 async function getCachedProveedores(baseUrl: string, apiKey: string): Promise<any[]> {
-  const now = Date.now();
-  if (perseoCache.proveedores.data && now - perseoCache.proveedores.timestamp < CACHE_TTL_MS) {
-    return perseoCache.proveedores.data;
-  }
-  try {
+  return getCachedList(perseoCache.proveedores, 'proveedores', async () => {
     const cr = await fetch(`${baseUrl}/api/proveedores_obtener`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ api_key: apiKey }),
     });
     const cj = await cr.json();
-    if (Array.isArray(cj.proveedores)) {
-      perseoCache.proveedores = { data: cj.proveedores, timestamp: now };
-      return cj.proveedores;
-    }
-  } catch (err) {
-    console.warn('[Perseo Proxy] Error obteniendo proveedores:', err);
-  }
-  return perseoCache.proveedores.data || [];
+    return Array.isArray(cj.proveedores) ? cj.proveedores : [];
+  });
 }
 
 async function getCachedPagos(baseUrl: string, apiKey: string): Promise<any[]> {
-  const now = Date.now();
-  if (perseoCache.pagos.data && now - perseoCache.pagos.timestamp < CACHE_TTL_MS) {
-    return perseoCache.pagos.data;
-  }
-  try {
+  return getCachedList(perseoCache.pagos, 'pagos', async () => {
     const cr = await fetch(`${baseUrl}/api/consulta_pagos`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ api_key: apiKey }),
     });
     const cj = await cr.json();
-    if (Array.isArray(cj.pagos)) {
-      perseoCache.pagos = { data: cj.pagos, timestamp: now };
-      return cj.pagos;
-    }
-  } catch (err) {
-    console.warn('[Perseo Proxy] Error obteniendo pagos:', err);
-  }
-  return perseoCache.pagos.data || [];
+    return Array.isArray(cj.pagos) ? cj.pagos : [];
+  });
 }
 
 async function getCachedCompras(baseUrl: string, apiKey: string): Promise<any[]> {
-  const now = Date.now();
-  if (perseoCache.compras.data && now - perseoCache.compras.timestamp < CACHE_TTL_MS) {
-    return perseoCache.compras.data;
-  }
-  try {
+  return getCachedList(perseoCache.compras, 'compras', async () => {
     const cr = await fetch(`${baseUrl}/api/consulta_compras`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ api_key: apiKey }),
     });
     const cj = await cr.json();
-    if (Array.isArray(cj.compras)) {
-      perseoCache.compras = { data: cj.compras, timestamp: now };
-      return cj.compras;
-    }
-  } catch (err) {
-    console.warn('[Perseo Proxy] Error obteniendo compras:', err);
-  }
-  return perseoCache.compras.data || [];
+    return Array.isArray(cj.compras) ? cj.compras : [];
+  });
 }
 
 /**
@@ -176,6 +165,15 @@ app.get('/api/perseo/status', (_req, res) => {
  * Se ejecuta exclusivamente en backend protegiendo la API Key en el servidor
  */
 app.post('/api/perseo/query', async (req, res) => {
+  const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
+  if (!checkRateLimit(clientIp, 12, 60_000)) {
+    return res.status(429).json({
+      success: false,
+      errorCode: 'RATE_LIMIT_EXCEEDED',
+      message: 'Demasiadas consultas en poco tiempo. Espere un minuto antes de intentar nuevamente.',
+    });
+  }
+
   const { identificacion, tipoConsulta, portalTipo, periodo, fechaDesde, fechaHasta, numeroDocumento } = req.body;
 
   const baseUrl = (process.env.PERSEO_API_BASE_URL || 'https://tu-contabilidad.com').replace(/\/+$/, '');
@@ -197,6 +195,14 @@ app.post('/api/perseo/query', async (req, res) => {
       success: false,
       errorCode: 'IDENTIFICACION_REQUIRED',
       message: 'Por favor ingrese su número de identificación (RUC o Cédula).',
+    });
+  }
+
+  if (!isValidIdentificacionFormat(cleanId)) {
+    return res.status(400).json({
+      success: false,
+      errorCode: 'INVALID_IDENTIFICACION',
+      message: 'Ingrese una cédula (10 dígitos) o RUC (13 dígitos) válido y completo.',
     });
   }
 
@@ -240,44 +246,11 @@ app.post('/api/perseo/query', async (req, res) => {
     let matchedProveedor: any = null;
 
     if (isProveedor) {
-      // Búsqueda en catálogo de proveedores
       const allProveedores = await getCachedProveedores(baseUrl, apiKey);
-      if (cleanId && allProveedores.length > 0) {
-        matchedProveedor = allProveedores.find(
-          (p: any) =>
-            p.identificacion === cleanId ||
-            p.identificacion?.includes(cleanId) ||
-            p.razonsocial?.toLowerCase().includes(cleanId.toLowerCase())
-        ) || null;
-      }
+      matchedProveedor = allProveedores.find((p: any) => String(p.identificacion || '').trim() === cleanId) || null;
     } else {
-      // Búsqueda en catálogo de clientes
-      let allClientes: any[] = [];
-      const now = Date.now();
-      if (perseoCache.clientes.data && now - perseoCache.clientes.timestamp < CACHE_TTL_MS) {
-        allClientes = perseoCache.clientes.data;
-      } else {
-        try {
-          const cr = await fetch(`${baseUrl}/api/clientes_consulta`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ api_key: apiKey, clienteid: '', clientescodigo: '', identificacion: '', contenido: '' }),
-          });
-          const cj = await cr.json();
-          allClientes = cj.clientes || [];
-          if (Array.isArray(allClientes)) {
-            perseoCache.clientes = { data: allClientes, timestamp: now };
-          }
-        } catch (err) {
-          console.warn('[Perseo Proxy] No se pudo precargar clientes:', err);
-        }
-      }
-
-      if (cleanId && allClientes.length > 0) {
-        matchedCliente = allClientes.find(
-          (c: any) => c.identificacion === cleanId || c.identificacion?.includes(cleanId)
-        ) || null;
-      }
+      const allClientes = await getCachedClientes(baseUrl, apiKey);
+      matchedCliente = allClientes.find((c: any) => String(c.identificacion || '').trim() === cleanId) || null;
     }
 
     let resultData: any = null;
@@ -295,10 +268,8 @@ app.post('/api/perseo/query', async (req, res) => {
         let facturas: any[] = json.facturas || [];
         if (cleanId) {
           facturas = facturas.filter(f =>
-            f.identificacion === cleanId ||
-            f.identificacion?.includes(cleanId) ||
-            (matchedCliente && f.clientesid === matchedCliente.clientesid) ||
-            f.razonsocial?.toLowerCase().includes(cleanId.toLowerCase())
+            String(f.identificacion || '').trim() === cleanId ||
+            (matchedCliente && f.clientesid === matchedCliente.clientesid)
           );
         }
         isVerified = facturas.some(f =>
@@ -328,9 +299,8 @@ app.post('/api/perseo/query', async (req, res) => {
         let facList: any[] = jsonFac.facturas || [];
         if (cleanId) {
           facList = facList.filter(f =>
-            f.identificacion === cleanId ||
-            (matchedCliente && f.clientesid === matchedCliente.clientesid) ||
-            f.razonsocial?.toLowerCase().includes(cleanId.toLowerCase())
+            String(f.identificacion || '').trim() === cleanId ||
+            (matchedCliente && f.clientesid === matchedCliente.clientesid)
           );
         }
 
@@ -360,11 +330,7 @@ app.post('/api/perseo/query', async (req, res) => {
           const jsonComp = await respComp.json();
           let compList: any[] = jsonComp.compras || [];
           if (cleanId) {
-            compList = compList.filter(c =>
-              c.identificacion === cleanId ||
-              c.identificacion?.includes(cleanId) ||
-              c.razonsocial?.toLowerCase().includes(cleanId.toLowerCase())
-            );
+            compList = compList.filter(c => String(c.identificacion || '').trim() === cleanId);
           }
           retencionesCompras = compList
             .filter(c => (c.retenciontotal > 0 || c.retencionautorizacion || c.retencionsecuencia))
@@ -408,8 +374,7 @@ app.post('/api/perseo/query', async (req, res) => {
         if (cleanId) {
           cxc = cxc.filter(c =>
             (matchedCliente && c.clientesid === matchedCliente.clientesid) ||
-            (matchedCliente && c.razonsocial?.toLowerCase() === matchedCliente.razonsocial?.toLowerCase()) ||
-            c.razonsocial?.toLowerCase().includes(cleanId.toLowerCase())
+            (matchedCliente?.razonsocial && c.razonsocial?.toLowerCase() === matchedCliente.razonsocial.toLowerCase())
           );
         }
 
@@ -442,10 +407,9 @@ app.post('/api/perseo/query', async (req, res) => {
 
         if (cleanId) {
           guias = guias.filter(g =>
-            g.identificacioncliente === cleanId ||
-            g.identificacioncliente?.includes(cleanId) ||
-            g.identificaciontransportista === cleanId ||
-            (matchedCliente && g.nombrecliente?.toLowerCase().includes(matchedCliente.razonsocial.toLowerCase()))
+            String(g.identificacioncliente || '').trim() === cleanId ||
+            String(g.identificaciontransportista || '').trim() === cleanId ||
+            (matchedCliente?.razonsocial && g.nombrecliente?.toLowerCase() === matchedCliente.razonsocial.toLowerCase())
           );
         }
 
@@ -483,11 +447,7 @@ app.post('/api/perseo/query', async (req, res) => {
         );
 
         if (cleanId) {
-          liquidaciones = liquidaciones.filter(l =>
-            l.identificacion === cleanId ||
-            l.identificacion?.includes(cleanId) ||
-            l.razonsocial?.toLowerCase().includes(cleanId.toLowerCase())
-          );
+          liquidaciones = liquidaciones.filter(l => String(l.identificacion || '').trim() === cleanId);
         }
 
         isVerified = liquidaciones.some(l =>
@@ -518,10 +478,10 @@ app.post('/api/perseo/query', async (req, res) => {
         if (cleanId && matchedCliente) {
           cobros = cobros.filter(cb =>
             cb.clientesid === matchedCliente.clientesid ||
-            cb.concepto?.toLowerCase().includes(matchedCliente.razonsocial.toLowerCase())
+            (matchedCliente.razonsocial && cb.concepto?.toLowerCase().includes(matchedCliente.razonsocial.toLowerCase()))
           );
-        } else if (cleanId) {
-          cobros = cobros.filter(cb => cb.concepto?.toLowerCase().includes(cleanId.toLowerCase()));
+        } else {
+          cobros = [];
         }
 
         isVerified = cobros.some(cb =>
@@ -548,9 +508,8 @@ app.post('/api/perseo/query', async (req, res) => {
         let proformas: any[] = json.proformas || [];
         if (cleanId) {
           proformas = proformas.filter(p =>
-            p.identificacion === cleanId ||
-            (matchedCliente && p.clientesid === matchedCliente.clientesid) ||
-            p.razonsocial?.toLowerCase().includes(cleanId.toLowerCase())
+            String(p.identificacion || '').trim() === cleanId ||
+            (matchedCliente && p.clientesid === matchedCliente.clientesid)
           );
         }
         isVerified = proformas.some(p =>
@@ -574,9 +533,8 @@ app.post('/api/perseo/query', async (req, res) => {
         let pedidos: any[] = json.pedidos || [];
         if (cleanId) {
           pedidos = pedidos.filter(p =>
-            p.identificacion === cleanId ||
-            (matchedCliente && p.clientesid === matchedCliente.clientesid) ||
-            p.razonsocial?.toLowerCase().includes(cleanId.toLowerCase())
+            String(p.identificacion || '').trim() === cleanId ||
+            (matchedCliente && p.clientesid === matchedCliente.clientesid)
           );
         }
         isVerified = pedidos.some(p =>
@@ -604,13 +562,14 @@ app.post('/api/perseo/query', async (req, res) => {
         const json = await resp.json();
         let cxp: any[] = json.cxp || [];
 
-        if (cleanId) {
+        if (cleanId && matchedProveedor) {
           cxp = cxp.filter(
             c =>
-              (matchedProveedor && c.proveedoresid === matchedProveedor.proveedoresid) ||
-              (matchedProveedor && c.razonsocial?.toLowerCase() === matchedProveedor.razonsocial?.toLowerCase()) ||
-              c.razonsocial?.toLowerCase().includes(cleanId.toLowerCase())
+              c.proveedoresid === matchedProveedor.proveedoresid ||
+              (matchedProveedor.razonsocial && c.razonsocial?.toLowerCase() === matchedProveedor.razonsocial.toLowerCase())
           );
+        } else {
+          cxp = [];
         }
 
         const totalFacturado = cxp.reduce((acc, curr) => acc + Math.abs(Number(curr.valor || 0)), 0);
@@ -635,13 +594,14 @@ app.post('/api/perseo/query', async (req, res) => {
         const pagosAll = await getCachedPagos(baseUrl, apiKey);
         let pagos = pagosAll;
 
-        if (cleanId) {
+        if (cleanId && matchedProveedor) {
           pagos = pagos.filter(
             p =>
-              (matchedProveedor && p.clientesid === matchedProveedor.proveedoresid) ||
-              p.concepto?.toLowerCase().includes(cleanId.toLowerCase()) ||
-              (matchedProveedor && p.concepto?.toLowerCase().includes(matchedProveedor.razonsocial?.toLowerCase()))
+              p.clientesid === matchedProveedor.proveedoresid ||
+              (matchedProveedor.razonsocial && p.concepto?.toLowerCase().includes(matchedProveedor.razonsocial.toLowerCase()))
           );
+        } else {
+          pagos = [];
         }
 
         const totalPagado = pagos.reduce((acc, curr) => acc + Number(curr.importeTotal || 0), 0);
@@ -672,9 +632,7 @@ app.post('/api/perseo/query', async (req, res) => {
           compras = compras.filter(
             c =>
               (matchedProveedor && c.proveedoresid === matchedProveedor.proveedoresid) ||
-              c.identificacion === cleanId ||
-              c.identificacion?.includes(cleanId) ||
-              c.razonsocial?.toLowerCase().includes(cleanId.toLowerCase())
+              String(c.identificacion || '').trim() === cleanId
           );
         }
 
@@ -715,9 +673,7 @@ app.post('/api/perseo/query', async (req, res) => {
           facturasCompra = facturasCompra.filter(
             c =>
               (matchedProveedor && c.proveedoresid === matchedProveedor.proveedoresid) ||
-              c.identificacion === cleanId ||
-              c.identificacion?.includes(cleanId) ||
-              c.razonsocial?.toLowerCase().includes(cleanId.toLowerCase())
+              String(c.identificacion || '').trim() === cleanId
           );
         }
 
@@ -818,31 +774,28 @@ app.post('/api/perseo/query', async (req, res) => {
  * 3. Endpoint de Registro de Contacto
  */
 app.post('/api/contact', (req, res) => {
-  const { nombreCompleto, identificacion, email, telefono, tipoConsulta, mensaje, folio } = req.body;
+  const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
+  if (!checkRateLimit(clientIp, 10, 60_000)) {
+    return res.status(429).json({
+      success: false,
+      message: 'Demasiadas solicitudes en poco tiempo. Intente nuevamente en un minuto.',
+    });
+  }
+
+  const { nombreCompleto, identificacion, email, tipoConsulta, folio } = req.body;
 
   if (!nombreCompleto || !email || !identificacion) {
     return res.status(400).json({ success: false, message: 'Campos requeridos incompletos' });
   }
 
-  const submission: ContactSubmission = {
-    folio: folio || `MH-${Date.now().toString().slice(-6)}`,
-    nombreCompleto,
-    identificacion,
-    email,
-    telefono,
-    tipoConsulta,
-    mensaje,
-    timestamp: new Date().toISOString(),
-  };
-
-  contactSubmissions.push(submission);
-  // Log estructurado en servidor para auditoría
-  console.log(`[MH Contabilidad] Nueva solicitud de asesoría registrada: Folio ${submission.folio} - ${submission.nombreCompleto} (${submission.identificacion})`);
+  const assignedFolio = folio || `MH-${Date.now().toString().slice(-6)}`;
+  // Registro sin estado ni PII en memoria: la atención continúa por WhatsApp
+  console.log(`[MH Contabilidad] Solicitud de asesoría procesada: Folio ${assignedFolio} (${tipoConsulta || 'General'})`);
 
   return res.json({
     success: true,
-    folio: submission.folio,
-    message: 'Solicitud registrada correctamente en los servidores de MH Contabilidad.',
+    folio: assignedFolio,
+    message: 'Solicitud procesada correctamente. Continúe por el canal de WhatsApp de MH Contabilidad.',
   });
 });
 

@@ -443,7 +443,12 @@ export const ContactPage: React.FC = () => {
                       )}
                     </button>
                     <p className="text-[11px] text-slate-500 text-center mt-2.5">
-                      Al pulsar el botón se abrirá WhatsApp con el mensaje estructurado para atención inmediata.
+                      Al pulsar el botón se abrirá WhatsApp con el mensaje estructurado para atención inmediata.{' '}
+                      Sus datos se tratan conforme a nuestra{' '}
+                      <Link to="/privacidad" className="text-[#005BB2] font-semibold hover:underline">
+                        Política de Privacidad (LOPDP)
+                      </Link>
+                      .
                     </p>
                   </div>
                 </form>

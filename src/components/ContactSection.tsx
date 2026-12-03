@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { siteConfig } from '../data/siteConfig';
 import {
   MessageSquare,
@@ -433,7 +434,12 @@ export const ContactSection: React.FC = () => {
                     )}
                   </button>
                   <p className="text-[11px] text-slate-500 text-center mt-2.5">
-                    Al enviar, se abrirá automáticamente el canal de WhatsApp de MH Contabilidad con el mensaje estructurado.
+                    Al enviar, se abrirá automáticamente el canal de WhatsApp de MH Contabilidad con el mensaje estructurado.{' '}
+                    Tratamos sus datos conforme a la LOPDP según nuestra{' '}
+                    <Link to="/privacidad" className="text-[#005BB2] font-semibold hover:underline">
+                      Política de Privacidad
+                    </Link>
+                    .
                   </p>
                 </div>
               </form>

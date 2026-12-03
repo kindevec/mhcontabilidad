@@ -309,14 +309,14 @@ export const Footer: React.FC = () => {
             </p>
             <div className="flex items-center gap-2">
               <Link
-                to="/contacto"
+                to="/privacidad"
                 className="text-slate-400 hover:text-white transition-colors underline-offset-4 hover:underline"
               >
                 Privacidad
               </Link>
               <span>·</span>
               <Link
-                to="/contacto"
+                to="/terminos"
                 className="text-slate-400 hover:text-white transition-colors underline-offset-4 hover:underline"
               >
                 Términos

@@ -2,6 +2,23 @@
 
 > Siguiendo la idea de un changelog legible. No inferir cambios sin revisar Git/código. Creado: 2026-11-20.
 
+## [Unreleased] - 2026-12-03
+
+### Añadido
+- **Páginas legales (LOPDP Ecuador)**: Creadas [PrivacyPage.tsx](file:///d:/Codespace/Kindev/Trabajos/MHContabilidad/src/pages/PrivacyPage.tsx) (`/privacidad`) y [TermsPage.tsx](file:///d:/Codespace/Kindev/Trabajos/MHContabilidad/src/pages/TermsPage.tsx) (`/terminos`), registradas en [App.tsx](file:///d:/Codespace/Kindev/Trabajos/MHContabilidad/src/App.tsx).
+- **Avisos LOPDP en formularios**: Añadidos enlaces informativos hacia `/privacidad` y `/terminos` en [ContactSection.tsx](file:///d:/Codespace/Kindev/Trabajos/MHContabilidad/src/components/ContactSection.tsx), [ContactPage.tsx](file:///d:/Codespace/Kindev/Trabajos/MHContabilidad/src/pages/ContactPage.tsx) y [OnlineServicesPage.tsx](file:///d:/Codespace/Kindev/Trabajos/MHContabilidad/src/pages/OnlineServicesPage.tsx).
+
+### Corregido / Seguridad
+- **Hardening de proxy Perseo (Express + Supabase Edge Function)**:
+  - Exigida coincidencia exacta de cédula/RUC (10 o 13 dígitos vía [securityValidation.ts](file:///d:/Codespace/Kindev/Trabajos/MHContabilidad/src/lib/securityValidation.ts)) eliminando filtros parciales con `.includes()` y búsquedas por `razonsocial` en [server.ts](file:///d:/Codespace/Kindev/Trabajos/MHContabilidad/server.ts) y [perseo-proxy/index.ts](file:///d:/Codespace/Kindev/Trabajos/MHContabilidad/supabase/functions/perseo-proxy/index.ts).
+  - Añadido rate limiting en memoria por IP (`429`) en `/api/perseo/query`, `/api/contact` y `perseo-proxy`.
+  - Añadida deduplicación `inFlight` en `perseoCache` ([server.ts](file:///d:/Codespace/Kindev/Trabajos/MHContabilidad/server.ts)) para evitar estampidas al expirar el TTL.
+  - Eliminado el arreglo en RAM `contactSubmissions` de `POST /api/contact` en [server.ts](file:///d:/Codespace/Kindev/Trabajos/MHContabilidad/server.ts).
+  - Actualizado `connect-src` en [vercel.json](file:///d:/Codespace/Kindev/Trabajos/MHContabilidad/vercel.json) (`https://*.supabase.co`), alineado `founder` en [index.html](file:///d:/Codespace/Kindev/Trabajos/MHContabilidad/index.html) con `Ing. Mónica Herrera`, y desinstalada la dependencia sin uso `@google/genai`.
+- **Pruebas automatizadas**: Añadido [security.test.ts](file:///d:/Codespace/Kindev/Trabajos/MHContabilidad/scripts/security.test.ts) para `isValidIdentificacionFormat` y `matchesReferenceDocument`.
+- **Enlaces legales en pie de página**: Actualizado [Footer.tsx](file:///d:/Codespace/Kindev/Trabajos/MHContabilidad/src/components/Footer.tsx) para dirigir "Privacidad" a `/privacidad` y "Términos" a `/terminos` (antes ambos apuntaban a `/contacto`).
+- **Protección de PII en logs**: Eliminados `nombreCompleto` e `identificacion` del `console.log` en `POST /api/contact` ([server.ts](file:///d:/Codespace/Kindev/Trabajos/MHContabilidad/server.ts#L840)), registrando únicamente `folio` y `tipoConsulta`.
+
 ## [Unreleased] - 2026-12-01
 
 ### Añadido (Solo entorno local / prueba)

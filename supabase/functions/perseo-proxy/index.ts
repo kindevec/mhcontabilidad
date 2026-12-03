@@ -15,6 +15,24 @@ function jsonResponse(body: unknown, status = 200) {
   });
 }
 
+const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
+
+function checkRateLimit(ip: string, maxRequests = 12, windowMs = 60_000): boolean {
+  const now = Date.now();
+  const entry = rateLimitMap.get(ip);
+  if (!entry || now > entry.resetAt) {
+    rateLimitMap.set(ip, { count: 1, resetAt: now + windowMs });
+    return true;
+  }
+  if (entry.count >= maxRequests) return false;
+  entry.count += 1;
+  return true;
+}
+
+function isValidIdentificacionFormat(cleanId: string): boolean {
+  return /^\d{10}(\d{3})?$/.test(cleanId);
+}
+
 function matchesReferenceDocument(
   input: string,
   candidates: Array<string | number | undefined | null>
@@ -78,6 +96,18 @@ Deno.serve(async (req: Request) => {
     return jsonResponse({ success: false, message: 'Método no permitido' }, 405);
   }
 
+  const clientIp = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
+  if (!checkRateLimit(clientIp, 12, 60_000)) {
+    return jsonResponse(
+      {
+        success: false,
+        errorCode: 'RATE_LIMIT_EXCEEDED',
+        message: 'Demasiadas consultas en poco tiempo. Espere un minuto antes de intentar nuevamente.',
+      },
+      429
+    );
+  }
+
   if (!baseUrl || !apiKey) {
     return jsonResponse(
       {
@@ -102,6 +132,17 @@ Deno.serve(async (req: Request) => {
           success: false,
           errorCode: 'IDENTIFICACION_REQUIRED',
           message: 'Por favor ingrese su número de identificación (RUC o Cédula).',
+        },
+        400
+      );
+    }
+
+    if (!isValidIdentificacionFormat(cleanId)) {
+      return jsonResponse(
+        {
+          success: false,
+          errorCode: 'INVALID_IDENTIFICACION',
+          message: 'Ingrese una cédula (10 dígitos) o RUC (13 dígitos) válido y completo.',
         },
         400
       );
@@ -149,12 +190,7 @@ Deno.serve(async (req: Request) => {
       const pj = await postPerseo(baseUrl, '/api/proveedores_obtener', { api_key: apiKey });
       const allProveedores = pj.proveedores || [];
       matchedProveedor =
-        allProveedores.find(
-          (p: any) =>
-            p.identificacion === cleanId ||
-            p.identificacion?.includes(cleanId) ||
-            p.razonsocial?.toLowerCase().includes(cleanId.toLowerCase())
-        ) || null;
+        allProveedores.find((p: any) => String(p.identificacion || '').trim() === cleanId) || null;
     } else {
       const cj = await postPerseo(baseUrl, '/api/clientes_consulta', {
         api_key: apiKey,
@@ -165,7 +201,7 @@ Deno.serve(async (req: Request) => {
       });
       const allClientes = cj.clientes || [];
       matchedCliente =
-        allClientes.find((c: any) => c.identificacion === cleanId || c.identificacion?.includes(cleanId)) || null;
+        allClientes.find((c: any) => String(c.identificacion || '').trim() === cleanId) || null;
     }
 
     let resultData: any = null;
@@ -181,10 +217,8 @@ Deno.serve(async (req: Request) => {
         });
         const facturas = (json.facturas || []).filter(
           (f: any) =>
-            f.identificacion === cleanId ||
-            f.identificacion?.includes(cleanId) ||
-            (matchedCliente && f.clientesid === matchedCliente.clientesid) ||
-            f.razonsocial?.toLowerCase().includes(cleanId.toLowerCase())
+            String(f.identificacion || '').trim() === cleanId ||
+            (matchedCliente && f.clientesid === matchedCliente.clientesid)
         );
         isVerified = facturas.some((f: any) =>
           matchesReferenceDocument(cleanRefDoc, [
@@ -207,8 +241,7 @@ Deno.serve(async (req: Request) => {
         const cxc = (json.cxc || []).filter(
           (c: any) =>
             (matchedCliente && c.clientesid === matchedCliente.clientesid) ||
-            (matchedCliente && c.razonsocial?.toLowerCase() === matchedCliente.razonsocial?.toLowerCase()) ||
-            c.razonsocial?.toLowerCase().includes(cleanId.toLowerCase())
+            (matchedCliente?.razonsocial && c.razonsocial?.toLowerCase() === matchedCliente.razonsocial.toLowerCase())
         );
         const totalFacturado = cxc.reduce((acc: number, curr: any) => acc + Number(curr.valor || 0), 0);
         const totalSaldoPendiente = cxc.reduce((acc: number, curr: any) => acc + Number(curr.saldo || 0), 0);
@@ -234,9 +267,8 @@ Deno.serve(async (req: Request) => {
         });
         const facList = (jsonFac.facturas || []).filter(
           (f: any) =>
-            f.identificacion === cleanId ||
-            (matchedCliente && f.clientesid === matchedCliente.clientesid) ||
-            f.razonsocial?.toLowerCase().includes(cleanId.toLowerCase())
+            String(f.identificacion || '').trim() === cleanId ||
+            (matchedCliente && f.clientesid === matchedCliente.clientesid)
         );
         const retenciones = facList
           .filter((f: any) => f.totalretenidoiva > 0 || f.totalretenidorenta > 0 || f.secuenciaretencion)
@@ -266,10 +298,9 @@ Deno.serve(async (req: Request) => {
         const json = await postPerseo(baseUrl, '/api/guias_remision_consulta', { api_key: apiKey });
         const guias = (json.guias || []).filter(
           (g: any) =>
-            g.identificacioncliente === cleanId ||
-            g.identificacioncliente?.includes(cleanId) ||
-            g.identificaciontransportista === cleanId ||
-            (matchedCliente && g.nombrecliente?.toLowerCase().includes(matchedCliente.razonsocial.toLowerCase()))
+            String(g.identificacioncliente || '').trim() === cleanId ||
+            String(g.identificaciontransportista || '').trim() === cleanId ||
+            (matchedCliente?.razonsocial && g.nombrecliente?.toLowerCase() === matchedCliente.razonsocial.toLowerCase())
         );
         isVerified = guias.some((g: any) =>
           matchesReferenceDocument(cleanRefDoc, [
@@ -291,12 +322,14 @@ Deno.serve(async (req: Request) => {
           fechadesde: fDesde,
           fechahasta: fHasta,
         });
-        const cobros = (json.cobros || []).filter((cb: any) =>
-          matchedCliente
-            ? cb.clientesid === matchedCliente.clientesid ||
-              cb.concepto?.toLowerCase().includes(matchedCliente.razonsocial.toLowerCase())
-            : cb.concepto?.toLowerCase().includes(cleanId.toLowerCase())
-        );
+        const cobros = matchedCliente
+          ? (json.cobros || []).filter(
+              (cb: any) =>
+                cb.clientesid === matchedCliente.clientesid ||
+                (matchedCliente.razonsocial &&
+                  cb.concepto?.toLowerCase().includes(matchedCliente.razonsocial.toLowerCase()))
+            )
+          : [];
         isVerified = cobros.some((cb: any) =>
           matchesReferenceDocument(cleanRefDoc, [
             cb.cobroscodigo,
@@ -312,12 +345,14 @@ Deno.serve(async (req: Request) => {
         const payload: Record<string, unknown> = { api_key: apiKey };
         if (matchedProveedor?.proveedoresid) payload.proveedoresid = matchedProveedor.proveedoresid;
         const json = await postPerseo(baseUrl, '/api/consulta_estadocuenta_proveedor', payload);
-        const cxp = (json.cxp || []).filter(
-          (c: any) =>
-            (matchedProveedor && c.proveedoresid === matchedProveedor.proveedoresid) ||
-            (matchedProveedor && c.razonsocial?.toLowerCase() === matchedProveedor.razonsocial?.toLowerCase()) ||
-            c.razonsocial?.toLowerCase().includes(cleanId.toLowerCase())
-        );
+        const cxp = matchedProveedor
+          ? (json.cxp || []).filter(
+              (c: any) =>
+                c.proveedoresid === matchedProveedor.proveedoresid ||
+                (matchedProveedor.razonsocial &&
+                  c.razonsocial?.toLowerCase() === matchedProveedor.razonsocial.toLowerCase())
+            )
+          : [];
         const totalFacturado = cxp.reduce((acc: number, curr: any) => acc + Math.abs(Number(curr.valor || 0)), 0);
         const totalSaldoPendiente = cxp.reduce((acc: number, curr: any) => acc + Math.abs(Number(curr.saldo || 0)), 0);
         isVerified = cxp.some((c: any) => matchesReferenceDocument(cleanRefDoc, [c.secuencia]));
@@ -336,12 +371,14 @@ Deno.serve(async (req: Request) => {
 
       case 'proveedor_pagos': {
         const json = await postPerseo(baseUrl, '/api/consulta_pagos', { api_key: apiKey });
-        const pagos = (json.pagos || []).filter(
-          (p: any) =>
-            (matchedProveedor && p.clientesid === matchedProveedor.proveedoresid) ||
-            p.concepto?.toLowerCase().includes(cleanId.toLowerCase()) ||
-            (matchedProveedor && p.concepto?.toLowerCase().includes(matchedProveedor.razonsocial?.toLowerCase()))
-        );
+        const pagos = matchedProveedor
+          ? (json.pagos || []).filter(
+              (p: any) =>
+                p.clientesid === matchedProveedor.proveedoresid ||
+                (matchedProveedor.razonsocial &&
+                  p.concepto?.toLowerCase().includes(matchedProveedor.razonsocial.toLowerCase()))
+            )
+          : [];
         const totalPagado = pagos.reduce((acc: number, curr: any) => acc + Number(curr.importeTotal || 0), 0);
         isVerified = pagos.some((p: any) =>
           matchesReferenceDocument(cleanRefDoc, [
@@ -368,9 +405,7 @@ Deno.serve(async (req: Request) => {
         const compras = (json.compras || []).filter(
           (c: any) =>
             (matchedProveedor && c.proveedoresid === matchedProveedor.proveedoresid) ||
-            c.identificacion === cleanId ||
-            c.identificacion?.includes(cleanId) ||
-            c.razonsocial?.toLowerCase().includes(cleanId.toLowerCase())
+            String(c.identificacion || '').trim() === cleanId
         );
 
         if (tipoConsulta === 'proveedor_retenciones') {
