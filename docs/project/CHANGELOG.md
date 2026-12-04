@@ -2,6 +2,11 @@
 
 > Siguiendo la idea de un changelog legible. No inferir cambios sin revisar Git/código. Creado: 2026-11-20.
 
+## [Unreleased] - 2026-12-04
+
+### Corregido
+- **Visibilidad de login Perseo Web en producción**: Eliminada la restricción `isLocalEnv` en [OnlineServicesPage.tsx](file:///d:/Codespace/Kindev/Trabajos/MHContabilidad/src/pages/OnlineServicesPage.tsx) para mostrar la sección **"Iniciar Sesión — Perseo Web"** también en producción (`mhcontabilidadec.web.app`), y añadido `frame-src 'self' https://tu-contabilidad.com` en [vercel.json](file:///d:/Codespace/Kindev/Trabajos/MHContabilidad/vercel.json).
+
 ## [Unreleased] - 2026-12-03
 
 ### Añadido

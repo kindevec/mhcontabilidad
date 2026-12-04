@@ -60,12 +60,6 @@ export const OnlineServicesPage: React.FC<OnlineServicesPageProps> = ({ initialT
 
   const [openFaqIndices, setOpenFaqIndices] = useState<number[]>([]);
 
-  // Solo visible en entorno local (dev o localhost/127.0.0.1) para pruebas de iframe
-  const isLocalEnv =
-    import.meta.env.DEV ||
-    (typeof window !== 'undefined' &&
-      (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'));
-
   const toggleFaq = (idx: number) => {
     setOpenFaqIndices((prev) =>
       prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx]
@@ -268,43 +262,41 @@ export const OnlineServicesPage: React.FC<OnlineServicesPageProps> = ({ initialT
         </div>
       </PageHero>
 
-      {/* 1.5 Prueba local: Iniciar sesión en Perseo Web (Embebido) */}
-      {isLocalEnv && (
-        <section className="py-10 sm:py-12 bg-slate-50 border-b border-slate-200">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-              <div>
-                <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 mb-1.5">
-                  Solo entorno local · Prueba
-                </span>
-                <h2 className="text-xl sm:text-2xl font-black text-[#172B3A]">
-                  Iniciar Sesión — Perseo Web
-                </h2>
-                <p className="text-xs sm:text-sm text-[#64748B]">
-                  Si el navegador bloquea la cookie de sesión de terceros dentro del marco, ábrelo en una pestaña nueva.
-                </p>
-              </div>
-              <a
-                href={siteConfig.systemUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#005BB2] hover:bg-[#004e9a] text-white text-xs sm:text-sm font-bold shadow-sm transition-colors shrink-0"
-              >
-                <span>Abrir sistema en nueva pestaña</span>
-                <ExternalLink className="w-4 h-4" />
-              </a>
+      {/* 1.5 Acceso directo: Iniciar sesión en Perseo Web (Embebido) */}
+      <section className="py-10 sm:py-12 bg-slate-50 border-b border-slate-200">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-50 text-[#005BB2] border border-blue-200 mb-1.5">
+                Acceso Directo · Sistema Contable
+              </span>
+              <h2 className="text-xl sm:text-2xl font-black text-[#172B3A]">
+                Iniciar Sesión — Perseo Web
+              </h2>
+              <p className="text-xs sm:text-sm text-[#64748B]">
+                Si el navegador bloquea la cookie de sesión de terceros dentro del marco, ábrelo en una pestaña nueva.
+              </p>
             </div>
-
-            <div className="rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-sm">
-              <iframe
-                src={siteConfig.systemUrl}
-                title="Perseo Web - Acceso al Sistema"
-                className="w-full h-[720px] border-0 bg-white"
-              />
-            </div>
+            <a
+              href={siteConfig.systemUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#005BB2] hover:bg-[#004e9a] text-white text-xs sm:text-sm font-bold shadow-sm transition-colors shrink-0"
+            >
+              <span>Abrir sistema en nueva pestaña</span>
+              <ExternalLink className="w-4 h-4" />
+            </a>
           </div>
-        </section>
-      )}
+
+          <div className="rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-sm">
+            <iframe
+              src={siteConfig.systemUrl}
+              title="Perseo Web - Acceso al Sistema"
+              className="w-full h-[720px] border-0 bg-white"
+            />
+          </div>
+        </div>
+      </section>
 
       {/* 2. Módulo de Consulta para Clientes */}
       <section className="pt-12 sm:pt-16 pb-6 sm:pb-10 bg-slate-50/70">
