@@ -2,6 +2,12 @@
 
 > Siguiendo la idea de un changelog legible. No inferir cambios sin revisar Git/código. Creado: 2026-11-20.
 
+## [Unreleased] - 2026-12-05
+
+### Corregido
+- **Búsqueda de facturas por RUC/Cédula/Pasaporte en Portal de Clientes**: Reemplazada la validación estricta de dígito verificador (`validateEcuadorianDocument`) por `isValidIdentificacionFormat` (10 o 13 dígitos) en [OnlineServicesPage.tsx](file:///d:/Codespace/Kindev/Trabajos/MHContabilidad/src/pages/OnlineServicesPage.tsx) y [PerseoSection.tsx](file:///d:/Codespace/Kindev/Trabajos/MHContabilidad/src/components/PerseoSection.tsx), evitando el bloqueo de RUCs válidos emitidos por el SRI en Perseo.
+- **Soporte de Pasaporte en proxy Perseo**: Añadida validación alfanumérica (5-20 caracteres) cuando `tipoDocumento === 'PASAPORTE'` en [server.ts](file:///d:/Codespace/Kindev/Trabajos/MHContabilidad/server.ts) y [perseo-proxy/index.ts](file:///d:/Codespace/Kindev/Trabajos/MHContabilidad/supabase/functions/perseo-proxy/index.ts).
+
 ## [Unreleased] - 2026-12-04
 
 ### Corregido

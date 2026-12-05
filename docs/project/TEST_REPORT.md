@@ -1,6 +1,6 @@
 # Informe de pruebas — MHContabilidad
 
-> Última ejecución registrada: 2026-12-04.
+> Última ejecución registrada: 2026-12-05.
 
 ## Resumen más reciente
 - Fecha de ejecución: 2026-11-21.
@@ -11,6 +11,7 @@
 ## Registro de ejecuciones (añadir cada ejecución real)
 | Fecha | Comando exacto | Entorno / referencia Git | Resultado | Evidencia | Observaciones |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-05 | `npm run lint`, `node --test scripts/security.test.ts` & `npm run build` | Local Windows Node.js + Vite 8.3.5 | PASÓ | 0 errores TS; 2/2 tests de seguridad pasaron (104.29ms); bundle generado en `dist/` en 786ms | Validado tras corregir validación de RUC/Cédula/Pasaporte; no se probó envío interactivo en navegador |
 | 2026-12-04 | `npm run lint` (`tsc --noEmit`) & `npm run build` | Local Windows Node.js + Vite 8.3.5 | PASÓ | Cero errores TS; bundle generado en `dist/` en 849ms | Login Perseo Web habilitado en producción |
 | 2026-12-03 | `node --test scripts/security.test.ts` & `npm run lint` & `npm run build` | Local Windows Node.js v26.13.0 + Vite 8.3.5 | PASÓ | 2/2 tests de seguridad pasaron (211.7ms); 0 errores TS; bundle generado en `dist/` en 1.65s | Tests cubren `isValidIdentificacionFormat` y `matchesReferenceDocument`; falta probar runtime Deno de Edge Function en vivo |
 | 2026-12-03 | `npm run lint` (`tsc --noEmit`) & `npm run build` | Local Windows Node.js + Vite 8.3.5 | PASÓ | Cero errores TS; bundle generado en `dist/` en 893ms (incluye `PrivacyPage` y `TermsPage`) | Pendiente revisión visual en navegador y confirmación de razón social/RUC exacto por el titular |

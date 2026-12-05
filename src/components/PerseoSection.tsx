@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import { PerseoConfigStatus, PerseoQueryRequest, PerseoQueryResponse } from '../types';
 import { getPerseoStatus, queryPerseo, PERSEO_PLANNED_ENDPOINTS } from '../services/perseoService';
-import { validateEcuadorianDocument } from '../services/contactService';
+import { isValidIdentificacionFormat } from '../lib/securityValidation';
 
 export const PerseoSection: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'consulta' | 'diagnostico'>('consulta');
@@ -48,18 +48,15 @@ export const PerseoSection: React.FC = () => {
     setValidationError(null);
     setQueryResult(null);
 
-    // Validación básica sintáctica
-    if (!docNumber.trim()) {
+    const cleanDoc = docNumber.trim().replace(/[-\s]/g, '');
+    if (!cleanDoc) {
       setValidationError('Por favor ingrese el número de documento a consultar.');
       return;
     }
 
-    if (docType === 'CEDULA' || docType === 'RUC') {
-      const val = validateEcuadorianDocument(docNumber);
-      if (!val.isValid) {
-        setValidationError(`Formato de ${docType} no válido: ${val.message}`);
-        return;
-      }
+    if ((docType === 'CEDULA' || docType === 'RUC') && !isValidIdentificacionFormat(cleanDoc)) {
+      setValidationError('Ingrese una cédula (10 dígitos) o RUC (13 dígitos) válido y completo.');
+      return;
     }
 
     setIsSubmitting(true);

@@ -174,7 +174,7 @@ app.post('/api/perseo/query', async (req, res) => {
     });
   }
 
-  const { identificacion, tipoConsulta, portalTipo, periodo, fechaDesde, fechaHasta, numeroDocumento } = req.body;
+  const { identificacion, tipoDocumento, tipoConsulta, portalTipo, periodo, fechaDesde, fechaHasta, numeroDocumento } = req.body;
 
   const baseUrl = (process.env.PERSEO_API_BASE_URL || 'https://tu-contabilidad.com').replace(/\/+$/, '');
   const apiKey = process.env.PERSEO_API_KEY || '';
@@ -198,11 +198,14 @@ app.post('/api/perseo/query', async (req, res) => {
     });
   }
 
-  if (!isValidIdentificacionFormat(cleanId)) {
+  const isPassport = tipoDocumento === 'PASAPORTE';
+  if (isPassport ? !/^[A-Z0-9]{5,20}$/i.test(cleanId) : !isValidIdentificacionFormat(cleanId)) {
     return res.status(400).json({
       success: false,
       errorCode: 'INVALID_IDENTIFICACION',
-      message: 'Ingrese una cédula (10 dígitos) o RUC (13 dígitos) válido y completo.',
+      message: isPassport
+        ? 'Ingrese un número de pasaporte válido (5 a 20 caracteres alfanuméricos).'
+        : 'Ingrese una cédula (10 dígitos) o RUC (13 dígitos) válido y completo.',
     });
   }
 

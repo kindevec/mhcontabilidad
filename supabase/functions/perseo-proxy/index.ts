@@ -120,7 +120,7 @@ Deno.serve(async (req: Request) => {
   }
 
   try {
-    const { identificacion, tipoConsulta, portalTipo, periodo, fechaDesde, fechaHasta, numeroDocumento } =
+    const { identificacion, tipoDocumento, tipoConsulta, portalTipo, periodo, fechaDesde, fechaHasta, numeroDocumento } =
       await req.json();
 
     const cleanId = (identificacion || '').trim().replace(/[-\s]/g, '');
@@ -137,12 +137,15 @@ Deno.serve(async (req: Request) => {
       );
     }
 
-    if (!isValidIdentificacionFormat(cleanId)) {
+    const isPassport = tipoDocumento === 'PASAPORTE';
+    if (isPassport ? !/^[A-Z0-9]{5,20}$/i.test(cleanId) : !isValidIdentificacionFormat(cleanId)) {
       return jsonResponse(
         {
           success: false,
           errorCode: 'INVALID_IDENTIFICACION',
-          message: 'Ingrese una cédula (10 dígitos) o RUC (13 dígitos) válido y completo.',
+          message: isPassport
+            ? 'Ingrese un número de pasaporte válido (5 a 20 caracteres alfanuméricos).'
+            : 'Ingrese una cédula (10 dígitos) o RUC (13 dígitos) válido y completo.',
         },
         400
       );

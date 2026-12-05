@@ -1,6 +1,6 @@
 # Estado del proyecto — MHContabilidad
 
-> Corte: 2026-12-04 · Nivel de confianza: alto (compilación TypeScript y build Vite verificados tras el último cambio).
+> Corte: 2026-12-05 · Nivel de confianza: alto (compilación TypeScript, tests de seguridad y build Vite verificados tras el último cambio).
 
 ## Resumen ejecutivo
 - Objetivo de la iteración: Implementación del **Portal de Proveedores** con consultas en tiempo real de cuentas por pagar (CxP), historial de pagos y comprobantes de retención con Perseo ERP.
@@ -17,6 +17,7 @@
 | Tipado TypeScript y Build | Verificado | `npx tsc --noEmit` y `npm run build` sin errores | Ninguno |
 
 ## Trabajo realizado recientemente
+- **Fix búsqueda por RUC/Cédula/Pasaporte en Portal de Clientes**: Reemplazada la validación estricta de módulo 10/11 en frontend ([OnlineServicesPage.tsx](file:///d:/Codespace/Kindev/Trabajos/MHContabilidad/src/pages/OnlineServicesPage.tsx) y [PerseoSection.tsx](file:///d:/Codespace/Kindev/Trabajos/MHContabilidad/src/components/PerseoSection.tsx)) por `isValidIdentificacionFormat`, y habilitado `PASAPORTE` en [server.ts](file:///d:/Codespace/Kindev/Trabajos/MHContabilidad/server.ts) y [perseo-proxy/index.ts](file:///d:/Codespace/Kindev/Trabajos/MHContabilidad/supabase/functions/perseo-proxy/index.ts).
 - **Login Perseo Web habilitado en producción**: Removida la guarda `isLocalEnv` en [OnlineServicesPage.tsx](file:///d:/Codespace/Kindev/Trabajos/MHContabilidad/src/pages/OnlineServicesPage.tsx) y añadido `frame-src` en [vercel.json](file:///d:/Codespace/Kindev/Trabajos/MHContabilidad/vercel.json).
 - **Hardening de seguridad y limpieza de código**: Coincidencia exacta de cédula/RUC en [server.ts](file:///d:/Codespace/Kindev/Trabajos/MHContabilidad/server.ts) y [perseo-proxy/index.ts](file:///d:/Codespace/Kindev/Trabajos/MHContabilidad/supabase/functions/perseo-proxy/index.ts), rate limiting por IP (`429`), deduplicación `inFlight` de caché, eliminación de `contactSubmissions` en RAM y `@google/genai`, CSP en [vercel.json](file:///d:/Codespace/Kindev/Trabajos/MHContabilidad/vercel.json), y pruebas en [security.test.ts](file:///d:/Codespace/Kindev/Trabajos/MHContabilidad/scripts/security.test.ts).
 - **Auditoría y remediación legal/privacidad (LOPDP)**: Creadas páginas `/privacidad` ([PrivacyPage.tsx](file:///d:/Codespace/Kindev/Trabajos/MHContabilidad/src/pages/PrivacyPage.tsx)) y `/terminos` ([TermsPage.tsx](file:///d:/Codespace/Kindev/Trabajos/MHContabilidad/src/pages/TermsPage.tsx)), corregidos enlaces del [Footer.tsx](file:///d:/Codespace/Kindev/Trabajos/MHContabilidad/src/components/Footer.tsx), añadidos avisos LOPDP en formularios y omitido PII en `console.log` de `POST /api/contact` ([server.ts](file:///d:/Codespace/Kindev/Trabajos/MHContabilidad/server.ts#L840)).

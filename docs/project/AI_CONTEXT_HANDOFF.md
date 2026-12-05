@@ -1,6 +1,6 @@
 # AI Context Handoff — MHContabilidad
 
-> Corte de contexto: 2026-12-04. Estado: **Verificado y operativo**.
+> Corte de contexto: 2026-12-05. Estado: **Verificado y operativo**.
 
 ## Qué es este proyecto
 - Plataforma web y portal de clientes para el estudio contable MH Contabilidad.
@@ -20,6 +20,7 @@
 - Verificación TypeScript: `npx tsc --noEmit`
 
 ## Trabajo más reciente
+- Corregida la validación de RUC/Cédula en [OnlineServicesPage.tsx](file:///d:/Codespace/Kindev/Trabajos/MHContabilidad/src/pages/OnlineServicesPage.tsx) y [PerseoSection.tsx](file:///d:/Codespace/Kindev/Trabajos/MHContabilidad/src/components/PerseoSection.tsx) (usando `isValidIdentificacionFormat`) y añadido soporte de `PASAPORTE` en [server.ts](file:///d:/Codespace/Kindev/Trabajos/MHContabilidad/server.ts) y [perseo-proxy/index.ts](file:///d:/Codespace/Kindev/Trabajos/MHContabilidad/supabase/functions/perseo-proxy/index.ts).
 - Habilitado el apartado **Iniciar Sesión — Perseo Web** (`<iframe>` + botón de nueva pestaña) también en producción en [OnlineServicesPage.tsx](file:///d:/Codespace/Kindev/Trabajos/MHContabilidad/src/pages/OnlineServicesPage.tsx).
 - Hardening de seguridad en `server.ts` y `supabase/functions/perseo-proxy/index.ts` (coincidencia exacta RUC/Cédula, rate limit por IP, caché `inFlight`, pruebas en `scripts/security.test.ts`, limpieza de `@google/genai`).
 - Remediación de brechas legales/privacidad (LOPDP Ecuador): páginas `/privacidad` y `/terminos`, enlaces reales en `Footer.tsx`, avisos informativos en formularios y eliminación de PII en `console.log` de `POST /api/contact` (`server.ts`).

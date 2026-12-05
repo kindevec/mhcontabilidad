@@ -25,7 +25,7 @@ import { MHLogo } from '../components/MHLogo';
 import { siteConfig } from '../data/siteConfig';
 import { motion, AnimatePresence } from 'motion/react';
 import { PageHero } from '../components/PageHero';
-import { validateEcuadorianDocument } from '../services/contactService';
+import { isValidIdentificacionFormat } from '../lib/securityValidation';
 import { queryPerseo } from '../services/perseoService';
 import {
   PerseoQueryType,
@@ -175,18 +175,15 @@ export const OnlineServicesPage: React.FC<OnlineServicesPageProps> = ({ initialT
     e.preventDefault();
     setValidationError(null);
 
-    const cleanDoc = docNumber.trim();
+    const cleanDoc = docNumber.trim().replace(/[-\s]/g, '');
     if (!cleanDoc) {
       setValidationError('Por favor ingrese su número de documento de identificación (RUC o Cédula).');
       return;
     }
 
-    if (docType === 'CEDULA' || docType === 'RUC') {
-      const val = validateEcuadorianDocument(cleanDoc);
-      if (!val.isValid) {
-        setValidationError(`Formato no válido: ${val.message}`);
-        return;
-      }
+    if ((docType === 'CEDULA' || docType === 'RUC') && !isValidIdentificacionFormat(cleanDoc)) {
+      setValidationError('Ingrese una cédula (10 dígitos) o RUC (13 dígitos) válido y completo.');
+      return;
     }
 
     const cleanRefDoc = referenceDocNumber.trim();
