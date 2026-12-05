@@ -271,7 +271,7 @@ export const OnlineServicesPage: React.FC<OnlineServicesPageProps> = ({ initialT
                 Acceso Directo · Sistema Contable
               </span>
               <h2 className="text-xl sm:text-2xl font-black text-[#172B3A]">
-                Iniciar Sesión — Perseo Web
+                Iniciar Sesión — Sistema Contable
               </h2>
               <p className="text-xs sm:text-sm text-[#64748B]">
                 Si el navegador bloquea la cookie de sesión de terceros dentro del marco, ábrelo en una pestaña nueva.
@@ -291,7 +291,7 @@ export const OnlineServicesPage: React.FC<OnlineServicesPageProps> = ({ initialT
           <div className="rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-sm">
             <iframe
               src={siteConfig.systemUrl}
-              title="Perseo Web - Acceso al Sistema"
+              title="Sistema Contable - Acceso al Sistema"
               className="w-full h-[720px] border-0 bg-white"
             />
           </div>
