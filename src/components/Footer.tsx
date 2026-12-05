@@ -17,6 +17,22 @@ export const Footer: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const getSocialUrl = (name: string, fallback: string) =>
+    siteConfig.socials.find((s) => s.name === name)?.url ?? fallback;
+
+  const facebookUrl = getSocialUrl(
+    'Facebook',
+    'https://www.facebook.com/profile.php?id=100063487373857'
+  );
+  const instagramUrl = getSocialUrl(
+    'Instagram',
+    'https://www.instagram.com/mhcontabilidad/'
+  );
+  const tiktokUrl = getSocialUrl(
+    'TikTok',
+    'https://www.tiktok.com/@mh.contabilidad'
+  );
+
   return (
     <footer
       id="main-footer"
@@ -72,7 +88,7 @@ export const Footer: React.FC = () => {
                   <WhatsAppIcon className="w-3.5 h-3.5 text-white" />
                 </motion.a>
                 <motion.a
-                  href="https://facebook.com"
+                  href={facebookUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Facebook MH Contabilidad"
@@ -82,7 +98,7 @@ export const Footer: React.FC = () => {
                   <Facebook className="w-3.5 h-3.5 text-white stroke-[2.2]" />
                 </motion.a>
                 <motion.a
-                  href="https://instagram.com"
+                  href={instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram MH Contabilidad"
@@ -92,7 +108,7 @@ export const Footer: React.FC = () => {
                   <Instagram className="w-3.5 h-3.5 text-white stroke-[2.2]" />
                 </motion.a>
                 <motion.a
-                  href="https://tiktok.com"
+                  href={tiktokUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="TikTok MH Contabilidad"
@@ -128,7 +144,7 @@ export const Footer: React.FC = () => {
                 </motion.a>
 
                 <motion.a
-                  href="https://facebook.com"
+                  href={facebookUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Facebook MH Contabilidad"
@@ -140,7 +156,7 @@ export const Footer: React.FC = () => {
                 </motion.a>
 
                 <motion.a
-                  href="https://instagram.com"
+                  href={instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram MH Contabilidad"
@@ -152,7 +168,7 @@ export const Footer: React.FC = () => {
                 </motion.a>
 
                 <motion.a
-                  href="https://tiktok.com"
+                  href={tiktokUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="TikTok MH Contabilidad"

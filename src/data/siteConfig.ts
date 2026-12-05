@@ -106,8 +106,18 @@ export const siteConfig: SiteConfig = {
       isConfirmed: true,
     },
     {
+      name: "Facebook",
+      url: "https://www.facebook.com/profile.php?id=100063487373857",
+      isConfirmed: true,
+    },
+    {
+      name: "Instagram",
+      url: "https://www.instagram.com/mhcontabilidad/",
+      isConfirmed: true,
+    },
+    {
       name: "TikTok",
-      url: "https://tiktok.com",
+      url: "https://www.tiktok.com/@mh.contabilidad",
       isConfirmed: true,
     },
   ],
