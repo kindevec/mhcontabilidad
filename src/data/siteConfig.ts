@@ -51,8 +51,8 @@ export const siteConfig: SiteConfig = {
     whatsappNumber: "593968392931",
   },
   email: {
-    general: "info@mhcontabilidad.com",
-    support: "info@mhcontabilidad.com",
+    general: "asesoria@mhcontabilidad.com",
+    support: "asesoria@mhcontabilidad.com",
   },
   systemUrl: "https://tu-contabilidad.com/sistema",
   location: {
